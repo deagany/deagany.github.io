@@ -105,6 +105,9 @@ button.chip.on{box-shadow:inset 0 0 0 2.5px var(--accent)}
 #fc-when small{display:block;font:700 13px var(--body);color:var(--muted)}
 #chart{display:block;width:100%;height:74px;touch-action:none;cursor:ew-resize}
 .ranges{padding:4px 16px 0}
+.reportlinks{display:flex;gap:8px;padding:10px 16px 0}
+.linkbtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;background:var(--raised);color:var(--text);font-weight:800;border-radius:18px;min-height:54px;padding:6px 12px;line-height:1.2;text-align:center}
+.linkbtn small{color:var(--muted);font-weight:700;font-size:11.5px}
 .more{padding:14px 16px 0}
 details{border-top:1px solid var(--line)}
 details:last-of-type{border-bottom:1px solid var(--line)}
@@ -134,7 +137,7 @@ table.lv td{padding:9px 6px 9px 0;border-top:1px solid var(--line);font-weight:7
   .scenewrap{grid-area:scene;position:sticky;top:8px;align-self:start}
   .scenebox{height:calc(100vh - 110px);min-height:0;max-height:820px;border-radius:32px}
   .fc-timewrap{grid-area:time}.more{grid-area:more;padding:14px 0 0}
-  .fc-time{padding:12px 0 0}.ranges{padding:4px 0 0}#chart{height:140px}
+  .fc-time{padding:12px 0 0}.ranges{padding:4px 0 0}.reportlinks{padding:10px 0 0}#chart{height:140px}
   body{flex-direction:column}
   nav.tabs{position:absolute;top:8px;left:50%;transform:translateX(-50%);border:0;background:none;padding:0;gap:4px}
   nav.tabs a{flex-direction:row;gap:8px;padding:8px 18px;min-height:48px;font-size:15px}
@@ -225,6 +228,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
         <div class="ranges"><div class="seg" id="win" role="group" aria-label="Time range">
           <button data-w="now">NOW</button><button data-w="24h">24H</button><button data-w="3d">3D</button><button data-w="7d">7D</button><button data-w="14d">14D</button>
         </div></div>
+        <div class="reportlinks" id="fc-links"></div>
       </div>
       <div class="more" id="fc-more"></div>
     </div>
@@ -481,6 +485,26 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     ['oukaimeden', 'Oukaïmeden', 'Morocco', 'other', 31.2, -7.86, 2600, 3232],
     ['afriski', 'Afriski', 'Lesotho', 'other', -28.82, 28.73, 2917, 3222],
   ];
+  /* Official snow-report and webcam pages, only where the address was checked against the resort's own site.
+     Every other resort falls back to a web search for its report or webcams. */
+  SA.LINKS = {
+    sierraattahoe: { report: 'https://www.sierraattahoe.com/weather-snow-report', cams: 'https://www.sierraattahoe.com/weather-snow-report' },
+    palisades: { report: 'https://palisadestahoe.com/mountain-information', cams: 'https://palisadestahoe.com/mountain-information' },
+    heavenly: { report: 'https://www.skiheavenly.com/the-mountain/mountain-conditions/snow-and-weather-report' },
+    kirkwood: { report: 'https://www.kirkwood.com/the-mountain/mountain-conditions/snow-and-weather-report' },
+    northstar: { report: 'https://www.northstarcalifornia.com/the-mountain/mountain-conditions/snow-and-weather-report' },
+    mtrose: { report: 'https://skirose.com/snow_report/snow-report' },
+    homewood: { report: 'https://skihomewood.com/', cams: 'https://skihomewood.com/webcams' },
+    mammoth: { report: 'https://www.mammothmountain.com/on-the-mountain' },
+    sugarloaf: { report: 'https://sugarloaf.com/mountain-report', cams: 'https://sugarloaf.com/mountain-report' },
+  };
+  SA.linksFor = function (r) {
+    const q = encodeURIComponent(r.name + ' ' + r.country), l = SA.LINKS[r.id] || {};
+    return {
+      report: l.report || 'https://www.google.com/search?q=' + q + '+official+snow+report', reportOfficial: !!l.report,
+      cams: l.cams || 'https://www.google.com/search?q=' + q + '+webcams', camsOfficial: !!l.cams,
+    };
+  };
   SA.REGIONS = {
     na: { name: 'North America', box: [[-152, 34], [-66, 62]] },
     eu: { name: 'Europe', box: [[-6, 36], [46, 69]] },
@@ -1732,6 +1756,8 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       $('fc').hidden = false; $('fc-empty').hidden = true;
       $('fc-name').querySelector('h1').textContent = r.name;
       $('fc-more').innerHTML = this.template(r);
+      const L = SA.linksFor(r);
+      $('fc-links').innerHTML = `<a class="linkbtn" href="${L.report}" target="_blank" rel="noopener">Snow report ↗<small>${L.reportOfficial ? 'resort site' : 'web search'}</small></a><a class="linkbtn" href="${L.cams}" target="_blank" rel="noopener">Webcams ↗<small>${L.camsOfficial ? 'resort site' : 'web search'}</small></a>`;
       this.load(false);
     },
     load(force) {
@@ -1746,7 +1772,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     },
     levelName() { const det = this.r && Data.detail[this.r.id]; return det ? { top: 'summit', mid: 'mid-mountain', base: 'base' }[Store.data.level] : 'mid-mountain'; },
     template(r) {
-      const q = encodeURIComponent(r.name + ' ' + r.country);
+      const L = SA.linksFor(r);
       const kv = rows => '<dl class="kv">' + rows.map(([k, l]) => `<dt>${l}</dt><dd class="num" id="d-${k}">–</dd>`).join('') + '</dl>';
       return `
 <details><summary>Snow on the mountain<span id="s-snow"></span></summary><div class="dbody">
@@ -1767,7 +1793,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
 </div></details>
 <details><summary>Lifts, terrain and webcams<span>not connected</span></summary><div class="dbody">
   <p style="margin:0 0 8px">Open lifts, open terrain, the official snow report and webcams come from the resort itself. This version has no resort feed, so nothing is shown here rather than a guess.</p>
-  <p style="margin:0"><a href="https://www.google.com/search?q=${q}+snow+report" target="_blank" rel="noopener">Search the snow report</a> · <a href="https://www.google.com/search?q=${q}+webcam" target="_blank" rel="noopener">Search webcams</a></p>
+  <p style="margin:0"><a href="${L.report}" target="_blank" rel="noopener">${L.reportOfficial ? 'Snow report on the resort site' : 'Search for the snow report'}</a> · <a href="${L.cams}" target="_blank" rel="noopener">${L.camsOfficial ? 'Webcams on the resort site' : 'Search for webcams'}</a></p>
 </div></details>
 <details><summary>Snowfall history<span id="s-hist"></span></summary><div class="dbody">
   <svg id="trend" viewBox="0 0 400 120" role="img" aria-label="Daily snowfall, last 31 days"></svg><p class="note" id="trend-note" style="margin:6px 0 0">Loading…</p>
