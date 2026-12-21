@@ -224,6 +224,51 @@ Opened from the Explore map. Each list shows its top five from every resort with
 
 Everything saved lives in the browser's local storage. Clearing site data, or using another browser or device, starts fresh.
 
+## Compare (0.04)
+
+Up to four resorts side by side. Add them with **+ Compare** on the map card, the compare button on the forecast screen,
+the **+** beside search results and rankings, **Compare favorites** on the Favorites tab, or **Add resort** on the
+Compare tab (favorites, recently viewed, most snow, or search).
+
+- Each column has a miniature snow scene. All scenes use one vertical scale, set by the deepest snow among them, so
+  1 m always looks taller than 30 cm.
+- One timeline drives every column: Now, 24H, 3D, 7D, 14D (when all four have 16-day data). Scrubbing uses data already
+  in memory and never downloads.
+- **Same moment** shows every resort at the same instant. **Same local time** shows each resort at the same wall-clock
+  time as the first column (for example 9:00 at each).
+- Metrics are grouped: Snow conditions, Weather, Mountain operations, Travel. A value Waddle has no source for says
+  **Not connected** or **Not available**; it is never shown as zero, open or normal. Lift and run counts are what is
+  mapped in OpenStreetMap.
+- Reorder with ‹ ›, remove with ×, tap a name to replace it. **Save** keeps the set on this device; **Share link** copies
+  an address that opens the same comparison.
+
+### Recommendations
+
+Deterministic, computed in the browser. Each category is normalized across the compared resorts (best = 1, worst = 0),
+then weighted. Default weights: snow quality 30%, fresh snowfall 25%, available terrain 15%, wind 10%, visibility 10%,
+travel 10%; sliders change them and the shown percentages always total 100%. A category missing for any resort is left
+out for all (terrain is always missing: no live feed) and its weight is shared among the rest. Closed areas are excluded.
+Official advisories at warning or above are listed separately. Scores are not safety ratings.
+
+## World directory (0.04)
+
+4,813 named ski areas with coordinates, from OpenSkiMap / OpenStreetMap (ODbL). The map clusters them; Filters can
+hide types (alpine resorts, local hills, Nordic, indoor) or show closed areas. Search accepts typos, other scripts and
+transliterations. At local zoom the map draws mapped runs (coloured by difficulty) and lifts. The forecast screen's
+**About this ski area** shows mapped lifts, runs, difficulty split, website and other names, with the source.
+
+### When forecasts load
+
+| Situation | Loaded |
+|---|---|
+| App opens | Waddle's 144 original resorts, favorites, compared and last 8 viewed (as in 0.03) |
+| Map zoomed into a region | Up to 40 of the largest visible resorts, once the map stops |
+| Resort opened or compared | Three levels, 16 days |
+| Timeline moved | Nothing |
+
+Opened from a file on your computer (not the website), the directory can't load and the app falls back to the 144
+original resorts.
+
 ## Advisories (0.03)
 
 Waddle collects warnings, road chain controls and avalanche danger for each resort and shows them in one list.
@@ -335,7 +380,7 @@ The live site is a single file, `waddle/index.html`, on the `main` branch of the
 
 | Address | What is there |
 | --- | --- |
-| `/waddle/` | Waddle 0.03 |
+| `/waddle/` | Waddle 0.04.1 |
 | `/driftline-v2/` | A redirect to `/waddle/` |
 | `/driftline/` | Version 0.01, unchanged |
 

@@ -200,6 +200,53 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
 .list h3{font-size:18px;margin:22px 0 6px}
 .about{color:var(--muted);font-size:14px}
 .about a{color:var(--pine);font-weight:800}
+
+/* 0.04 comparison */
+.rrow{display:flex;align-items:stretch;gap:6px}.rrow>button[data-id]{flex:1;min-width:0}
+.mini{border:0;border-radius:999px;min-width:36px;min-height:36px;background:var(--raised);color:var(--text);font:700 17px var(--body);cursor:pointer;align-self:center}
+.mini.on{background:var(--accent);color:var(--on-accent)}.mini:disabled{opacity:.35}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;transition:.2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cmptray{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:700 15px var(--body);padding:12px 18px;box-shadow:0 4px 14px rgba(20,26,77,.28)}
+body[data-view="compare"] .cmptray{display:none}
+.cmp-page{max-width:1180px}
+.cmp-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.cmp-top h1{flex:1;margin:6px 0}
+.cmp-actions{display:flex;gap:8px}
+.cmp-controls{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.cmp-timeline{display:flex;align-items:center;gap:12px;margin:4px 0 14px;flex-wrap:wrap}.cmp-timeline input{flex:1;min-width:160px;accent-color:var(--accent)}
+.cmp-timeline .note{flex-basis:100%;margin:0}
+.cmp-scroll{overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;margin:0 -4px}
+table.cmp4{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed}
+table.cmp4 th,table.cmp4 td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14.5px}
+table.cmp4 .cmp-lab,table.cmp4 tbody th[scope]{position:sticky;left:0;background:var(--bg);z-index:2;width:104px;color:var(--muted);font-weight:700;font-size:12.5px}
+table.cmp4 thead th{border-bottom:0}
+.cmp-col{width:calc((100% - 104px) / 4);min-width:150px;scroll-snap-align:start}
+@media (max-width:700px){table.cmp4 .cmp-lab,table.cmp4 tbody th[scope]{width:78px;font-size:11.5px}.cmp-col{min-width:calc((100vw - 78px - 40px) / 2);width:calc((100vw - 78px - 40px) / 2)}table.cmp4{width:auto}
+  .cmp-scroll{scroll-padding-left:78px}.cmp-h{flex-direction:column;gap:4px}.cmp-h .cmp-name{width:100%}.cmp-name b{font-size:15px}.cmp-tools .mini{min-width:26px;min-height:26px;font-size:13px}.cmp-big{font-size:26px}.cmp-scene{height:170px}
+  table.cmp4 th,table.cmp4 td{padding:8px 6px;font-size:13.5px}}
+.cmp-h{display:flex;align-items:flex-start;gap:4px}.cmp-name{flex:1;min-width:0;border:0;background:none;text-align:left;color:var(--text);padding:0;cursor:pointer}
+.cmp-name b{display:block;font:600 17px/1.15 var(--display);overflow:hidden;text-overflow:ellipsis}.cmp-name small{color:var(--muted);font-size:12px}
+.cmp-tools{display:flex;gap:2px}.cmp-tools .mini{min-width:28px;min-height:28px;font-size:15px}
+.cmp-scene{display:block;width:100%;height:190px;border-radius:16px;margin:8px 0 6px;background:#74c4fb}
+.cmp-big{font:600 32px/1 var(--display)}.cmp-sub{color:var(--muted);font-size:12.5px;min-height:30px;margin-top:3px}
+.cmp-adv{font-size:12.5px;margin-top:4px}
+td small,.cmp4 td small{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
+.na{color:var(--muted);font-size:13px}
+.cmp-gh th{padding:16px 0 6px!important;background:none}.cmp-gh button{border:0;background:none;color:var(--text);font:600 18px var(--display);padding:0;cursor:pointer}
+.cmp-gh button::after{content:' ▾';color:var(--muted)}.cmp-g.shut .cmp-gh button::after{content:' ▸'}
+.cmp-g.shut tr:not(.cmp-gh){display:none}
+.addcol{vertical-align:middle!important}.addbtn{width:100%;min-height:190px;border:2px dashed var(--line);border-radius:16px;background:none;color:var(--muted);font:600 30px var(--display);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.addbtn span{font:700 14px var(--body)}
+.cmp-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:6px 0 10px}
+.pick{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px}.pick small{color:var(--muted);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.pick b{display:block;font:600 20px var(--display);margin:2px 0}.pick p{margin:0;color:var(--muted);font-size:13.5px}.pick.none b{color:var(--muted)}
+.cmp-alert{background:color-mix(in srgb,#f28c28 18%,var(--surface));border-radius:14px;padding:10px 14px;margin:6px 0;font-size:14px}
+.cmp-tune{margin:12px 0}.cmp-tune summary{font:600 17px var(--display);cursor:pointer}
+.wrow{display:grid;grid-template-columns:130px 1fr 48px;align-items:center;gap:10px;margin:6px 0}.wrow input{accent-color:var(--accent)}
+.savedrow{display:flex;align-items:center;gap:8px;margin:4px 0}.linky{border:0;background:none;color:var(--pine);font-weight:700;text-align:left;cursor:pointer;padding:6px 0;flex:1}
+.pickrow{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);padding:11px 4px;cursor:pointer}.pickrow small{display:block;color:var(--muted)}.pickrow:disabled{opacity:.45}
+#cmpk-q{width:100%;font-size:17px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--raised);color:var(--text);margin-bottom:8px}
+nav.tabs a span{position:relative}
 </style>
 </head>
 <body>
@@ -230,6 +277,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
         <div class="fc-head">
           <button id="fc-name" aria-label="Change resort"><h1></h1><span></span></button>
           <button class="round" id="fc-fav" aria-label="Save to favorites"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z"/></svg></button>
+          <button class="round" id="fc-cmp" aria-label="Add to comparison" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="7" height="14" rx="2"/><rect x="13.5" y="5" width="7" height="14" rx="2"/></svg></button>
           <button class="round" id="fc-alert" aria-label="Snowfall alerts"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/></svg></button>
           <button class="round" id="fc-menu" aria-label="Settings and about"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
         </div>
@@ -254,6 +302,19 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     <div id="fc-empty" hidden></div>
   </section>
 
+  <section class="view scrolly" id="v-compare"><div class="page cmp-page">
+    <div class="cmp-top"><h1>Compare <small class="note" id="cmp-count"></small></h1>
+      <div class="cmp-actions"><button class="btn quiet" id="cmp-save">Save</button><button class="btn quiet" id="cmp-share">Share link</button></div></div>
+    <div class="cmp-controls">
+      <div class="seg" id="cmp-win"><button data-w="now">Now</button><button data-w="24h">24H</button><button data-w="3d">3D</button><button data-w="7d">7D</button><button data-w="14d">14D</button></div>
+      <div class="seg" id="cmp-mode"><button data-m="absolute">Same moment</button><button data-m="local">Same local time</button></div>
+      <div class="seg" id="cmp-units"><button data-u="metric">cm · °C</button><button data-u="imperial">in · °F</button></div>
+    </div>
+    <div class="cmp-timeline"><button class="round" id="cmp-play" aria-label="Play"><svg class="i" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></button><input type="range" id="cmp-slider" aria-label="Comparison time"><span class="note" id="cmp-time"></span></div>
+    <div id="cmp-body"></div>
+    <h2>Recommendations</h2><div id="cmp-recs"></div>
+    <div id="cmp-saved"></div>
+  </div></section>
   <section class="view scrolly" id="v-favorites"><div class="page">
     <h1>Favorites</h1>
     <div id="favs"></div>
@@ -267,6 +328,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
 <nav class="tabs" aria-label="Sections">
   <a href="#explore" data-v="explore"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</a>
   <a href="#forecast" data-v="forecast"><svg class="i" viewBox="0 0 24 24"><path d="M3 19l6-10 4 6 2-3 6 7z"/></svg>Forecast</a>
+  <a href="#compare" data-v="compare"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="7" height="14" rx="2"/><rect x="13.5" y="5" width="7" height="14" rx="2"/></svg><span>Compare<span id="cmpbadge" class="badge" hidden></span></span></a>
   <a href="#favorites" data-v="favorites"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z"/></svg><span>Favorites<span id="alertbadge" class="badge" hidden></span></span></a>
 </nav>
 
@@ -276,6 +338,13 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
   <div class="list" id="results"></div>
 </div></dialog>
 
+<button id="cmptray" class="cmptray" hidden>Compare · <span id="cmptray-n">0</span></button>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg-cmpk"><div class="sheet">
+  <div class="sheet-h"><h2 id="cmpk-title">Add a resort</h2><button class="round" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <input id="cmpk-q" type="search" placeholder="Search any ski area" autocomplete="off" aria-label="Search ski areas">
+  <div id="cmpk-list"></div>
+</div></dialog>
 <dialog id="dlg-filters"><div class="sheet">
   <div class="sheet-h"><h2>Map filters</h2><button class="round" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="lab">Show</div>
@@ -286,6 +355,10 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
   <input id="f-snow" type="range" min="0" max="100" step="5" value="0">
   <div class="lab">Estimated snow quality now</div>
   <div class="chips" id="f-types"></div>
+  <div class="lab">Ski area type</div>
+  <div class="chips" id="f-kind"><button class="chip" data-k="alpine">Alpine resorts</button><button class="chip" data-k="hill">Local hills</button><button class="chip" data-k="nordic">Nordic</button><button class="chip" data-k="indoor">Indoor</button></div>
+  <div class="lab">Closed or abandoned ski areas</div>
+  <div class="seg" id="f-closed"><button data-c="hide">Hide</button><button data-c="show">Show</button></div>
   <div class="lab">Advisories</div>
   <div class="seg" id="f-adv"><button data-a="any">Any</button><button data-a="none">None found</button><button data-a="has">Has advisories</button></div>
   <div class="row" style="margin-top:22px"><button class="btn quiet" id="f-reset">Reset</button><span class="note" id="f-count"></span></div>
@@ -338,7 +411,9 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     <p>The snow shown on the map's terrain is a seasonal illustration based on latitude, elevation and the date. It is not snow data; the resort badges carry the forecast. The small trees are decorative.</p>
     <p>Map terrain is drawn from Mapzen Terrain Tiles, hosted by AWS Open Data. Borders, state lines, lakes and rivers are from Natural Earth.</p>
     <p>Advisories: US weather alerts come from the National Weather Service, chain controls from Caltrans, and backcountry avalanche danger from regional avalanche centers through Avalanche.org. Notices marked Predicted are computed in this app from the forecast and are not official. Resort operations are not connected. A missing or expired advisory never means conditions are safe.</p>
-    <p>Waddle 0.03</p>
+    <p>Ski areas, lifts and runs: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, <a href="https://openskimap.org/" target="_blank" rel="noopener">OpenSkiMap</a>, via openskistats; Open Database License. Waddle's directory is a derived database under the same licence. Mapped lifts and runs show what exists, not what is running today.</p>
+    <p>Data use: forecasts load only for popular resorts, your favorites and comparisons, resorts you open, and the largest visible resorts when you zoom into a region. Moving the timeline never downloads anything.</p>
+    <p>Waddle 0.04.1</p>
   </div>
 </div></dialog>
 
@@ -567,6 +642,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     overlay: 'snow', mode: 'new',
     theme: 'auto', last: null, level: 'mid', mapWin: 72,
     advMin: 'advisory', advCats: { weather: true, road: true, avalanche: true }, advSeen: {},
+    recent: [], cmpMode: 'absolute', cmpWeights: null, cmpPrefs: ['deep'], cmpSaved: [],
   };
   const Store = {
     data: Object.assign({}, defaults),
@@ -675,13 +751,17 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     for (let i = 0; i < n; i++) { const v = a ? a[i] : null; out[i] = v == null ? null : (f ? f(v) : v); }
     return out;
   }
-  async function getJSON(url) {
+  /* Network ledger: every external weather call is counted here (tests and the Data-use panel read it). */
+  const Net = SA.Net = { requests: 0, locations: 0, units: 0, cacheHits: 0, deduped: 0, errors: 0, log: [],
+    note(kind, n, units) { this.requests++; this.locations += n; this.units += units; this.log.push({ t: Date.now(), kind, n }); if (this.log.length > 200) this.log.shift(); } };
+  async function getJSON(url, signal) {
     let resp;
-    try { resp = await fetch(url); }
+    try { resp = await fetch(url, signal ? { signal } : undefined); }
     catch (e) { const err = new Error('network'); err.kind = 'network'; throw err; }
     let body = null;
     try { body = await resp.json(); } catch (e) { /* not JSON */ }
     if (!resp.ok || (body && body.error)) {
+      Net.errors++;
       const err = new Error((body && body.reason) || ('HTTP ' + resp.status));
       err.kind = resp.status === 429 ? 'rate' : 'api'; throw err;
     }
@@ -705,22 +785,28 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
         gust: arr(h.wind_gusts_10m, n), fl: arr(h.freezing_level_height, n), day: arr(h.is_day, n),
       };
     },
+    // Open-Meteo counts each location as a call, and a call with more than 10 variables or more than
+    // 2 weeks of data as several. Waddle asks for 14 variables, so one location is about 1.4 units.
+    units(n, days) { return n * Math.ceil(OM_HOURLY.length / 10 * 10) / 10 * Math.max(1, days / 14); },
     async fetchHourly(points, opt) {
+      const elev = points.every(p => p.elevation != null);   // without our elevation, the provider's terrain height is used
       const q = 'latitude=' + points.map(p => p.lat.toFixed(4)).join(',') +
         '&longitude=' + points.map(p => p.lon.toFixed(4)).join(',') +
-        '&elevation=' + points.map(p => Math.round(p.elevation)).join(',') +
+        (elev ? '&elevation=' + points.map(p => Math.round(p.elevation)).join(',') : '') +
         '&hourly=' + OM_HOURLY.join(',') +
         '&past_days=' + opt.pastDays + '&forecast_days=' + opt.forecastDays +
         '&timezone=auto&timeformat=unixtime&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm';
-      const j = await getJSON(this.base + '?' + q);
+      Net.note('hourly', points.length, this.units(points.length, opt.pastDays + opt.forecastDays));
+      const j = await getJSON(this.base + '?' + q, opt.signal);
       const list = Array.isArray(j) ? j : [j];
       if (list.length !== points.length) { const e = new Error('Unexpected response size'); e.kind = 'api'; throw e; }
       const now = Date.now();
       return list.map(x => this.normalize(x, now));
     },
     async fetchDailySnow(p, opt) {
-      const q = 'latitude=' + p.lat.toFixed(4) + '&longitude=' + p.lon.toFixed(4) + '&elevation=' + Math.round(p.elevation) +
+      const q = 'latitude=' + p.lat.toFixed(4) + '&longitude=' + p.lon.toFixed(4) + (p.elevation != null ? '&elevation=' + Math.round(p.elevation) : '') +
         '&daily=snowfall_sum&past_days=' + opt.pastDays + '&forecast_days=1&timezone=auto&timeformat=unixtime';
+      Net.note('daily', 1, 1);
       const j = await getJSON(this.base + '?' + q);
       const d = j.daily || {};
       return { day: d.time || [], snow: arr(d.snowfall_sum, (d.time || []).length), utcOffset: j.utc_offset_seconds || 0 };
@@ -728,6 +814,25 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
   });
 
   /* ---------- Snow model ---------- */
+  /* Optional shared server (0.04, server/functions/forecast). Off until an address is configured, so the
+     public app keeps calling Open-Meteo directly from each browser. */
+  const API = (() => { try { return window.WADDLE_API_BASE || localStorage.getItem('waddle.api') || ''; } catch (e) { return ''; } })();
+  if (API) {
+    const om = Providers.list['open-meteo'];
+    Providers.register({
+      id: 'waddle-api', name: 'Waddle server (Open-Meteo data)', maxForecastDays: 16, maxPastDays: 92, attribution: om.attribution,
+      async fetchHourly(points, opt) {
+        const q = 'points=' + points.map(p => [p.lat.toFixed(4), p.lon.toFixed(4), p.elevation == null ? '' : Math.round(p.elevation)].join(',')).join(';') +
+          '&past=' + opt.pastDays + '&days=' + opt.forecastDays;
+        Net.note('server', points.length, 0);
+        const j = await getJSON(API.replace(/\/$/, '') + '/forecast?' + q, opt.signal), list = Array.isArray(j) ? j : [j], now = Date.now();
+        return list.map(x => { const s = om.normalize(x, x._waddle ? Date.parse(x._waddle.fetched_at) : now); s.cache = x._waddle && x._waddle.cache; return s; });
+      },
+      fetchDailySnow: (p, opt) => om.fetchDailySnow(p, opt),
+    });
+    Providers.use('waddle-api');
+  }
+
   const TYPES = {
     dry:      { label: 'Light, dry powder', short: 'Dry powder', color: '#8be9ff' },
     deep:     { label: 'Deep powder', short: 'Deep powder', color: '#4d9bff' },
@@ -889,50 +994,84 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     listeners: [],
     onChange(fn) { this.listeners.push(fn); },
     emit() { this.listeners.forEach(fn => fn()); },
-    async loadOverview(resorts, force) {
-      const P = Providers.active;
-      this.status = { state: 'loading', loaded: 0, total: resorts.length, error: null, fetchedAt: this.status.fetchedAt };
+    inflight: {},   // resortId -> promise, so two callers never fetch the same resort twice
+    gen: 0,
+    /* Load mid-mountain forecasts for exactly these resorts (Tier 2/4). Cached per resort for an hour in
+       IndexedDB; resorts already loaded or in flight are skipped; up to 25 locations per request, 2 requests
+       at a time. A newer call with replace=true drops queued chunks of the older call (viewport moved). */
+    async loadOverview(resorts, force, opt = {}) {
+      const P = Providers.active, gen = opt.replace ? ++this.gen : this.gen;
+      const todo = [], waits = [];
+      for (const r of resorts) {
+        if (!force && this.mid[r.id] && Date.now() - this.mid[r.id].fetchedAt < TTL) continue;
+        if (this.inflight[r.id]) { Net.deduped++; waits.push(this.inflight[r.id]); continue; }
+        todo.push(r);
+      }
+      if (!todo.length) { await Promise.all(waits); return; }
+      // claim every resort synchronously, before the first await, so a concurrent caller waits instead of fetching
+      const done = {};
+      for (const r of todo) this.inflight[r.id] = new Promise(res => { done[r.id] = res; });
+      const finish = r => { if (done[r.id]) { done[r.id](this.mid[r.id] || null); delete done[r.id]; delete this.inflight[r.id]; } };
+      this.status = { state: 'loading', loaded: 0, total: todo.length, error: null, fetchedAt: this.status.fetchedAt };
       this.emit();
+      // cached copies first
+      const miss = [];
+      await Promise.all(todo.map(async r => {
+        const c = force ? null : await Cache.get('ov1:' + P.id + ':' + r.id, TTL);
+        if (c) { Net.cacheHits++; this.mid[r.id] = derive(c); this.status.fetchedAt = Math.max(this.status.fetchedAt || 0, c.fetchedAt); this.status.loaded++; finish(r); }
+        else miss.push(r);
+      }));
       const chunks = [];
-      for (let i = 0; i < resorts.length; i += 35) chunks.push(resorts.slice(i, i + 35));
+      for (const withElev of [true, false]) {
+        const g = miss.filter(r => (r.mid != null) === withElev);
+        for (let i = 0; i < g.length; i += 25) chunks.push(g.slice(i, i + 25));
+      }
       let failed = null;
       const run = async chunk => {
-        const key = 'ov:' + P.id + ':' + chunk.map(r => r.id).join(',');
+        if (gen !== this.gen) { chunk.forEach(finish); return; }   // viewport moved on
+        const p = P.fetchHourly(chunk.map(r => ({ lat: r.lat, lon: r.lon, elevation: r.mid })), { pastDays: 3, forecastDays: 8 });
         try {
-          let list = force ? null : await Cache.get(key, TTL);
-          if (!list) {
-            list = await P.fetchHourly(chunk.map(r => ({ lat: r.lat, lon: r.lon, elevation: r.mid })), { pastDays: 3, forecastDays: 8 });
-            Cache.set(key, list);
-          }
-          chunk.forEach((r, i) => { this.mid[r.id] = derive(list[i]); });
+          const list = await p;
+          chunk.forEach((r, i) => { this.mid[r.id] = derive(list[i]); Cache.set('ov1:' + P.id + ':' + r.id, list[i]); });
           this.status.fetchedAt = Math.max(this.status.fetchedAt || 0, list[0].fetchedAt);
         } catch (e) { failed = e; }
+        chunk.forEach(finish);
         this.status.loaded += chunk.length;
         this.emit();
       };
-      // two requests at a time
       const queue = chunks.slice();
       const worker = async () => { while (queue.length) await run(queue.shift()); };
-      await Promise.all([worker(), worker()]);
+      await Promise.all([worker(), worker(), ...waits.map(w => w.catch(() => null))]);
       const have = resorts.filter(r => this.mid[r.id]).length;
-      this.status.state = have === resorts.length ? 'ready' : have ? 'partial' : 'error';
+      this.status.state = have === resorts.length ? 'ready' : have ? 'partial' : (failed ? 'error' : 'ready');
       this.status.error = failed;
       this.emit();
     },
-    async loadDetail(r, force) {
+    detailInflight: {},
+    loadDetail(r, force) {
+      if (this.detailInflight[r.id]) { Net.deduped++; return this.detailInflight[r.id]; }
+      const have = this.detail[r.id];
+      if (!force && have && Date.now() - have.mid.fetchedAt < TTL) return Promise.resolve(have);   // in memory: no request
+      const p = this._loadDetail(r, force).finally(() => { delete this.detailInflight[r.id]; });
+      this.detailInflight[r.id] = p;
+      return p;
+    },
+    async _loadDetail(r, force) {
       const P = Providers.active;
       const key = 'dt:' + P.id + ':' + r.id;
       let d = force ? null : await Cache.get(key, TTL);
+      if (d) Net.cacheHits++;
       if (!d) {
-        const pts = [r.base, r.mid, r.top].map(e => ({ lat: r.lat, lon: r.lon, elevation: e }));
+        // three levels when the directory knows base and summit; otherwise one point at the provider's terrain height
+        const pts = (r.base != null && r.top != null ? [r.base, r.mid, r.top] : [null]).map(e => ({ lat: r.lat, lon: r.lon, elevation: e }));
         const [list, trend] = await Promise.all([
           P.fetchHourly(pts, { pastDays: 3, forecastDays: Math.min(16, P.maxForecastDays) }),
-          P.fetchDailySnow(pts[1], { pastDays: 31 }).catch(() => null),
+          P.fetchDailySnow(pts[pts.length > 1 ? 1 : 0], { pastDays: 31 }).catch(() => null),
         ]);
         d = { list, trend };
         Cache.set(key, d);
       }
-      this.detail[r.id] = { base: derive(d.list[0]), mid: derive(d.list[1]), top: derive(d.list[2]) };
+      this.detail[r.id] = d.list.length === 3 ? { base: derive(d.list[0]), mid: derive(d.list[1]), top: derive(d.list[2]) } : { base: null, mid: derive(d.list[0]), top: null };
       this.trend[r.id] = d.trend;
       this.emit();
       return this.detail[r.id];
@@ -941,6 +1080,122 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     series(id) { return (this.detail[id] && this.detail[id].mid) || this.mid[id] || null; },
   };
   SA.Data = Data;
+})(window.SA = window.SA || {});
+</script>
+<script>/* Worldwide ski-area directory (Layer 1), per-country details (Layer 2) and lift/run geometry (loaded on demand).
+   Source: OpenSkiMap via openskistats, © OpenStreetMap contributors, ODbL. Built by tools/import_world.py.
+   If the directory can't be loaded, the app keeps working with the 144 resorts bundled in js/resorts.js. */
+(function (SA) {
+  const KIND = { a: 'alpine', h: 'hill', n: 'nordic', i: 'indoor', b: 'backcountry' };
+  const STAT = { o: 'active', c: 'closed', u: 'unknown', p: 'proposed', s: 'seasonal', t: 'temporarily_closed' };
+  const fold = s => (s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  SA.fold = fold;
+
+  const World = SA.World = {
+    state: 'bundled', error: null, meta: null, details: {}, detailLoading: {}, geo: {}, geoLoading: {},
+    base: 'data/world/',
+    async load() {
+      try {
+        const resp = await fetch(this.base + 'directory.json');
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const j = await resp.json();
+        const C = j.columns, at = k => C.indexOf(k);
+        const I = Object.fromEntries(C.map(k => [k, at(k)]));
+        const old = SA.resortById, list = [];
+        for (const row of j.rows) {
+          const base = row[I.base], top = row[I.top];
+          const r = {
+            id: row[I.id], name: row[I.name], country: row[I.country], cc: row[I.cc], region: row[I.region],
+            lat: row[I.lat], lon: row[I.lon], base, top, mid: base != null && top != null ? Math.round((base + top) / 2) : null,
+            kind: KIND[row[I.kind]] || 'hill', status: STAT[row[I.status]] || 'unknown', lifts: row[I.lifts], runs: row[I.runs],
+            subdiv: row[I.subdiv] || '', tz: row[I.tz] || '', curated: !!row[I.curated], alt: row[I.alt] || [],
+          };
+          if (old[r.id] && r.base == null) { r.base = old[r.id].base; r.top = old[r.id].top; r.mid = old[r.id].mid; }
+          r.size = (r.curated ? 4000 : 0) + (r.top != null && r.base != null ? r.top - r.base : 0) + (r.lifts || 0) * 40;
+          r._fold = fold(r.name); r._alt = fold(r.alt.join(' ')); r._place = fold(r.subdiv + ' ' + r.country);
+          list.push(r);
+        }
+        if (list.length < 100) throw new Error('directory too small');
+        SA.RESORTS = list; SA.resortById = Object.fromEntries(list.map(r => [r.id, r]));
+        this.meta = { generated: j.generated, license: j.license, upstream: j.upstream, count: list.length };
+        this.state = 'world';
+      } catch (e) {
+        this.error = e; this.state = 'bundled';
+        SA.RESORTS.forEach(r => { r.kind = 'alpine'; r.status = 'unknown'; r.curated = true; r.size = 4000 + r.top - r.base; r._fold = fold(r.name); r._alt = ''; r._place = fold(r.country); r.alt = []; });
+      }
+      return this.state;
+    },
+    // Layer 2: names, websites, terrain stats. One file per country, fetched when a resort from it is opened.
+    async detail(r) {
+      const cc = r.cc || 'XX';
+      if (this.state !== 'world') return null;
+      if (!this.details[cc]) {
+        this.detailLoading[cc] = this.detailLoading[cc] || fetch(this.base + 'details/' + cc + '.json').then(x => x.ok ? x.json() : null).catch(() => null);
+        const j = await this.detailLoading[cc];
+        this.details[cc] = (j && j.resorts) || {};
+      }
+      return this.details[cc][r.id] || null;
+    },
+    // Layer 3: simplified runs and lifts for one resort, only near street-level zoom or on request.
+    geometry(r) {
+      if (this.state !== 'world' || !(r.lifts || r.runs)) return null;
+      if (this.geo[r.id] !== undefined) return this.geo[r.id];
+      if (!this.geoLoading[r.id]) {
+        this.geoLoading[r.id] = fetch(this.base + 'geo/' + r.id + '.json').then(x => x.ok ? x.json() : null).catch(() => null)
+          .then(j => { this.geo[r.id] = j; SA.App && SA.App.render(); });
+      }
+      return null;
+    },
+    /* Typo-tolerant search: names in any script, Latin transliterations, region and country.
+       Score: exact > prefix > word prefix > substring > one or two typos; ties go to the larger area, then nearer home. */
+    search(q, max = 8) {
+      const f = fold(q); if (!f) return [];
+      const words = f.split(' '), home = SA.Store.data.home, out = [];
+      for (const r of SA.RESORTS) {
+        if (r.status === 'proposed') continue;
+        let s = 0;
+        if (r._fold === f) s = 100;
+        else if (r._fold.startsWith(f)) s = 80;
+        else if ((' ' + r._fold).includes(' ' + f)) s = 70;
+        else if (r._fold.includes(f)) s = 55;
+        else if (r._alt && (' ' + r._alt).includes(' ' + f)) s = 60;
+        else if (words.every(w => (' ' + r._fold + ' ' + r._alt + ' ' + r._place).includes(' ' + w))) s = 45;
+        else if (f.length >= 4) {
+          const toks = (r._fold + ' ' + r._alt).split(' ');
+          let all = true;
+          for (const w of words) {
+            if (w.length < 3) { if (!toks.some(t => t.startsWith(w))) { all = false; break; } continue; }
+            const lim = w.length >= 8 ? 2 : 1;
+            if (!toks.some(t => Math.abs(t.length - w.length) <= lim && dl(t, w, lim) <= lim || (t.length > w.length && dl(t.slice(0, w.length), w, lim) <= lim))) { all = false; break; }
+          }
+          if (all) s = 35;
+        }
+        if (!s) continue;
+        if (r.status === 'closed') s -= 25;
+        let km = 0;
+        if (home && home.lat != null) km = SA.Snow.haversine(home.lat, home.lon, r.lat, r.lon);
+        out.push({ r, s: s + Math.min(10, r.size / 400) - km / 2000 });
+      }
+      return out.sort((a, b) => b.s - a.s).slice(0, max).map(o => o.r);
+    },
+  };
+  // Damerau-Levenshtein distance with an early exit above lim
+  function dl(a, b, lim) {
+    const n = a.length, m = b.length; if (Math.abs(n - m) > lim) return lim + 1;
+    let p2 = null, p = Array.from({ length: m + 1 }, (_, j) => j);
+    for (let i = 1; i <= n; i++) {
+      const c = [i]; let best = i;
+      for (let j = 1; j <= m; j++) {
+        let v = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+        c.push(v); if (v < best) best = v;
+      }
+      if (best > lim) return lim + 1;
+      p2 = p; p = c;
+    }
+    return p[m];
+  }
+  World.dl = dl;
 })(window.SA = window.SA || {});
 </script>
 <script>/* Shared view state and the Explore world map (canvas + d3-geo). */
@@ -955,7 +1210,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
 
   const S = SA.S = {
     now: Date.now(), t: Date.now(), win: '3d', playing: false, view: 'explore', sel: null,
-    filters: { minSnow: 0, types: new Set(), adv: 'any' },
+    filters: { minSnow: 0, types: new Set(), adv: 'any', kinds: new Set(['alpine', 'hill', 'nordic', 'indoor']), closed: false },
   };
   // Forecast timeline window [start, end] in ms. "now" looks back over the last 72 hours.
   SA.winRange = function () {
@@ -993,7 +1248,15 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     };
   }
   SA.info = info;
+  // directory filters: ski-area type and permanent status (closed areas hidden unless asked for)
+  function passesDir(r) {
+    const F = S.filters;
+    if (r.status === 'proposed' || (r.status === 'closed' && !F.closed)) return false;
+    return F.kinds.has(r.kind === 'backcountry' ? 'hill' : r.kind);
+  }
+  SA.passesDir = passesDir;
   function passes(r, f) {
+    if (!passesDir(r)) return false;
     const F = S.filters, weather = F.minSnow > 0 || F.types.size > 0;
     if (F.adv && F.adv !== 'any') { const fl = SA.Adv.flag(r); if (F.adv === 'none' ? (fl || !f) : !fl) return false; }
     if (!weather) return true;
@@ -1092,7 +1355,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     async init() {
       this.canvas = document.getElementById('map');
       this.ctx = this.canvas.getContext('2d');
-      this.zoom = d3.zoom().scaleExtent([1, 600]).on('zoom', e => { this.tf = e.transform; this.need50(); SA.App.render(); });
+      this.zoom = d3.zoom().scaleExtent([1, 2400]).on('zoom', e => { this.tf = e.transform; this.need50(); SA.App.render(); SA.App.loadView && SA.App.loadView(); });
       d3.select(this.canvas).call(this.zoom).on('dblclick.zoom', null);
       this.canvas.addEventListener('click', e => this.click(e));
       this.canvas.addEventListener('mousemove', e => { this.canvas.style.cursor = this.hitAt(e) ? 'pointer' : 'grab'; });
@@ -1135,7 +1398,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       this.proj = d3.geoMercator().scale(W / (2 * Math.PI)).translate([W / 2, H / 2]);
       this.wy0 = H / 2 - W / 2;
       const kMin = Math.max(1, H / (W * 0.72));
-      this.zoom.scaleExtent([kMin, 600]).extent([[0, 0], [W, H]]).translateExtent([[0, this.wy0 + W * 0.1], [W, this.wy0 + W * 0.82]]);
+      this.zoom.scaleExtent([kMin, 2400]).extent([[0, 0], [W, H]]).translateExtent([[0, this.wy0 + W * 0.1], [W, this.wy0 + W * 0.82]]);
       if (!this.fitted) {   // first view: fill the screen, centred on the device's time-zone longitude
         this.fitted = true;
         const lon = Math.max(-150, Math.min(150, -new Date().getTimezoneOffset() / 4)), p = this.proj([lon, 42]), k = Math.max(kMin, H > W ? 2.2 : 1.6);
@@ -1165,7 +1428,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     fitBox(box) {
       if (!box) { d3.select(this.canvas).transition().duration(reduced() ? 0 : 700).call(this.zoom.transform, d3.zoomIdentity); return; }
       const a = this.proj(box[0]), b = this.proj(box[1]);
-      const k = Math.max(1, Math.min(600, 0.85 * Math.min(this.W / Math.abs(b[0] - a[0]), this.H / Math.abs(b[1] - a[1]))));
+      const k = Math.max(1, Math.min(2400, 0.85 * Math.min(this.W / Math.abs(b[0] - a[0]), this.H / Math.abs(b[1] - a[1]))));
       this.flyTo((box[0][0] + box[1][0]) / 2, (box[0][1] + box[1][1]) / 2, k);
     },
     hitAt(e) {
@@ -1180,7 +1443,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       if (h.resort) { SA.haptic(8); SA.App.preview(h.resort.id); }
       else {
         const [lon, lat] = this.proj.invert([(h.x - this.tf.x) / this.tf.k, (h.y - this.tf.y) / this.tf.k]);
-        this.flyTo(lon, lat, Math.min(600, this.tf.k * 2.6));
+        this.flyTo(lon, lat, Math.min(2400, this.tf.k * 2.6));
       }
     },
     // Screen rectangle of a slippy-map tile under the current zoom transform.
@@ -1249,6 +1512,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       }
       ctx.restore();
       this.labels(ctx, pal);
+      this.pistes(ctx, pal);
       this.markers(ctx, time || 0, pal);
     },
     markers(ctx, time, pal) {
@@ -1261,8 +1525,8 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
         items.push({ r, f, x, y });
       }
       const groups = [];
-      if (k < 3) {
-        const cell = 54, map = new Map();
+      if (k < 3 || items.length > 160) {   // cluster at world scale, and wherever ski areas are dense
+        const cell = k < 3 ? 54 : 48, map = new Map();
         for (const it of items) {
           if (it.r.id === S.sel) { groups.push([it]); continue; }
           const key = Math.floor(it.x / cell) + ':' + Math.floor(it.y / cell);
@@ -1325,6 +1589,25 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
         if (lab) text(r.name, x, y + rad + 12, '700 12px Nunito Sans, system-ui, sans-serif');
         this.hits.push({ x, y, r: rad + cap * 0.5, resort: r });
       }
+    },
+    /* Local zoom: mapped runs (coloured by difficulty) and lifts, fetched per resort only at this scale. */
+    pistes(ctx, pal) {
+      const zu = this.zu(); if (zu < 220) return;
+      const vis = [];
+      for (const r of SA.RESORTS) {
+        if (!(r.lifts || r.runs) || !SA.passesDir(r)) continue;
+        const [x, y] = this.screen(r); if (x < -300 || y < -300 || x > this.W + 300 || y > this.H + 300) continue;
+        vis.push(r); if (vis.length >= 14) break;
+      }
+      const DIFF = { novice: '#3fb27f', easy: '#3fb27f', intermediate: '#3d7bff', advanced: '#243267', expert: '#e5484d', freeride: '#f28c28', extreme: '#e5484d' };
+      ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      const line = pts => { ctx.beginPath(); pts.forEach((p, i) => { const q = this.proj(p), x = q[0] * this.tf.k + this.tf.x, y = q[1] * this.tf.k + this.tf.y; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }); };
+      for (const r of vis) {
+        const g = SA.World.geometry(r); if (!g) continue;
+        for (const [d, , pts] of g.runs) { line(pts); ctx.strokeStyle = pal.halo; ctx.lineWidth = 4.6; ctx.stroke(); ctx.strokeStyle = DIFF[d] || '#8b93b8'; ctx.lineWidth = 2.4; ctx.stroke(); }
+        for (const [, , , pts] of g.lifts) { line(pts); ctx.strokeStyle = pal.halo; ctx.lineWidth = 3.6; ctx.stroke(); ctx.strokeStyle = '#243267'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 3]); ctx.stroke(); ctx.setLineDash([]); }
+      }
+      ctx.restore();
     },
     color(it, ov, pal) {
       const f = it.f;
@@ -1461,7 +1744,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
   const NWS_SEV = { Extreme: 'critical', Severe: 'warning', Moderate: 'advisory', Minor: 'advisory' };
   const Providers = {
     nws: {
-      name: 'US National Weather Service', applies: r => r.country === 'USA', ttl: 10 * 60e3,
+      name: 'US National Weather Service', applies: r => r.cc === 'US' || r.country === 'USA' || r.country === 'United States', ttl: 10 * 60e3,
       link: r => `https://forecast.weather.gov/MapClick.php?lat=${r.lat.toFixed(4)}&lon=${r.lon.toFixed(4)}`,
       async load(r) {
         const res = await fetchCached('nws:' + r.id, `https://api.weather.gov/alerts/active?point=${r.lat.toFixed(4)},${r.lon.toFixed(4)}`, this.ttl, { headers: { Accept: 'application/geo+json' } });
@@ -1551,7 +1834,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       },
     },
     avalanche: {
-      name: 'Regional avalanche center', applies: r => r.country === 'USA', ttl: 30 * 60e3, url: 'https://avalanche.org/',
+      name: 'Regional avalanche center', applies: r => r.cc === 'US' || r.country === 'USA' || r.country === 'United States', ttl: 30 * 60e3, url: 'https://avalanche.org/',
       labels: ['No rating', 'Low', 'Moderate', 'Considerable', 'High', 'Extreme'],
       async load(r) {
         const res = await fetchCached('avy:us', 'https://api.avalanche.org/v2/public/products/map-layer', this.ttl);
@@ -1697,7 +1980,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
                 faceCover, braced, celebrate, scarf, imperial, localHour, compact } */
     draw(ctx, w, h, st, time, dt, still) {
       const D = st.depth == null ? (st.depthNow || 0) : st.depth, Dn = st.depthNow == null ? D : st.depthNow;
-      const target = cameraFor(Math.max(D, Dn), h * (st.compact ? 330 : 372) / w);
+      const target = cameraFor(Math.max(D, Dn, st.camDepth || 0), h * (st.compact ? 330 : 372) / (st.camW || w));   // camDepth: shared scale across compared scenes
       if (!this.cam || still) this.cam = target;
       else { const f = 1 - Math.exp(-(dt || 0.016) * 4); this.cam = { y0: lerp(this.cam.y0, target.y0, f), viewH: lerp(this.cam.viewH, target.viewH, f) }; }
       const cam = this.cam, sc = h / cam.viewH;
@@ -2064,13 +2347,14 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     },
     open(r) {
       this.r = r; this.err = null; Scene.cam = null; Scene.parts.length = 0;
-      Store.set('last', r.id);
+      Store.set('last', r.id); Store.set('recent', [r.id].concat((Store.data.recent || []).filter(x => x !== r.id)).slice(0, 12));
+      const cb = $('fc-cmp'); if (cb) { const on = SA.Compare.has(r.id); cb.classList.toggle('on', on); cb.setAttribute('aria-pressed', on); }
       $('fc').hidden = false; $('fc-empty').hidden = true;
       $('fc-name').querySelector('h1').textContent = r.name;
       $('fc-more').innerHTML = this.template(r);
       const L = SA.linksFor(r);
       $('fc-links').innerHTML = `<a class="linkbtn" href="${L.report}" target="_blank" rel="noopener">Snow report ↗<small>${L.reportOfficial ? 'resort site' : 'web search'}</small></a><a class="linkbtn" href="${L.cams}" target="_blank" rel="noopener">Webcams ↗<small>${L.camsOfficial ? 'resort site' : 'web search'}</small></a>`;
-      this.load(false);
+      this.load(false); this.area(r);
     },
     load(force) {
       const r = this.r; this.err = null;
@@ -2084,6 +2368,26 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       return det ? det[lv] : (Data.mid[r.id] || null);
     },
     levelName() { const det = this.r && Data.detail[this.r.id]; return det ? { top: 'summit', mid: 'mid-mountain', base: 'base' }[Store.data.level] : 'mid-mountain'; },
+    /* Directory facts (Layer 2). Lifts and runs are what is mapped in OpenStreetMap, not what is running today. */
+    async area(r) {
+      const el = $('d-area'); if (!el) return;
+      const d = await SA.World.detail(r); if (this.r !== r) return;
+      const KIND = { alpine: 'Alpine resort', hill: 'Local ski hill', nordic: 'Nordic area', indoor: 'Indoor slope', backcountry: 'Backcountry area' };
+      const STAT = { active: 'Operating (as mapped)', closed: 'Closed permanently (as mapped)', unknown: 'Not recorded', seasonal: 'Seasonal', temporarily_closed: 'Temporarily closed' };
+      const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      if (!d) { el.innerHTML = '<p class="note">' + (SA.World.state === 'world' ? 'No directory details for this ski area.' : 'The world directory could not be loaded.') + '</p>'; set('s-area', ''); return; }
+      const diff = d.difficulty_km ? Object.entries(d.difficulty_km).filter(([, v]) => v >= 0.1).map(([k, v]) => `${esc(k)} ${U.dist(v)}`).join(' · ') : '';
+      const web = (d.websites || []).filter(u => /^https?:\/\//.test(u))[0];
+      const rows = [['Type', KIND[d.kind] || d.kind], ['Directory status', STAT[d.status] || d.status], ['Lifts today', 'Not connected (no live feed)'],
+        ['Lifts mapped', d.lifts == null ? 'Not recorded' : d.lifts], ['Runs mapped', d.runs == null ? 'Not recorded' : d.runs + (d.run_km ? ' · ' + U.dist(d.run_km) : '')],
+        ['By difficulty', diff || 'Not recorded'], ['Elevation', r.base == null ? 'Not recorded' : U.elev(r.base) + ' to ' + U.elev(r.top) + (d.elev_source === 'waddle-curated' ? ' (Waddle reference values)' : ' (from mapped runs)')],
+        ['Near', [d.locality, d.subdiv].filter(Boolean).map(esc).join(', ') || 'Not recorded'], ['Website', web ? `<a href="${esc(web)}" target="_blank" rel="noopener">${esc(web.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>` : 'Not recorded'],
+        ['Other names', (d.names || []).filter(n => n !== r.name).map(esc).join(' · ') || '—']];
+      if (d.linked && d.linked.length) rows.push(['Connected with', d.linked.map(id => SA.resortById[id] ? `<a href="#" data-id="${id}">${esc(SA.resortById[id].name)}</a>` : esc(id)).join(', ')]);
+      el.innerHTML = '<dl class="kv">' + rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('') + '</dl>' +
+        `<p class="note">Source: OpenSkiMap / OpenStreetMap contributors (ODbL), imported ${esc((SA.World.meta && SA.World.meta.generated || '').slice(0, 10))}. Mapped data can be incomplete.</p>`;
+      set('s-area', d.lifts ? d.lifts + ' lifts mapped' : '');
+    },
     template(r) {
       const L = SA.linksFor(r);
       const kv = rows => '<dl class="kv">' + rows.map(([k, l]) => `<dt>${l}</dt><dd class="num" id="d-${k}">–</dd>`).join('') + '</dl>';
@@ -2113,7 +2417,8 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
 </div></details>
 <details><summary>Confidence and freshness<span id="s-conf"></span></summary><div class="dbody">
   <p id="d-conf" style="margin:0 0 8px"></p><p class="note" id="d-fresh" style="margin:0"></p>
-</div></details>`;
+</div></details>
+<details id="d-areabox"><summary>About this ski area<span id="s-area"></span></summary><div class="dbody" id="d-area"><p class="note">Loading…</p></div></details>`;
     },
     trend() {
       const tr = Data.trend[this.r.id], svg = $('trend'), note = $('trend-note');
@@ -2310,6 +2615,392 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
   };
 })(window.SA);
 </script>
+<script>/* Resort comparison (0.04): up to four resorts side by side on one shared timeline, miniature snow scenes on one
+   shared scale, metrics grouped by category, and deterministic recommendations. Nothing here requests weather
+   while the timeline moves: every value comes from forecasts already in memory. */
+(function (SA) {
+  const { Store, Data, Snow, U, HOUR } = SA, S = SA.S, $ = id => document.getElementById(id);
+  const { TYPES, ix, at, nearest, sum } = Snow;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MAX = 4;
+  const WIN = { now: 0, '24h': 24, '3d': 72, '7d': 168, '14d': 336 };
+  const POWDER = new Set(['dry', 'deep', 'heavy']);
+  const PREFS = {
+    deep: { label: 'Deep powder', style: 'powder' }, dry: { label: 'Light dry powder', style: 'powder' },
+    carving: { label: 'Aggressive carving', style: 'carving' }, groomed: { label: 'Groomed runs', style: 'groomers' },
+    park: { label: 'Terrain parks', style: 'park' }, freeride: { label: 'Freeriding', style: 'powder' },
+    spring: { label: 'Spring conditions', style: 'spring' }, beginner: { label: 'Beginner-friendly', style: 'groomers' },
+  };
+  const CATS = [['quality', 'Snow quality'], ['snow', 'Fresh snowfall'], ['terrain', 'Available terrain'],
+    ['wind', 'Wind'], ['vis', 'Visibility'], ['travel', 'Travel']];
+  const DEFAULT_W = { quality: 30, snow: 25, terrain: 15, wind: 10, vis: 10, travel: 10 };
+
+  // Spring and beginner scoring extend the four ride styles without changing them.
+  Snow.STYLES.spring = Snow.STYLES.spring || { label: 'Spring', hidden: true, w: { dry: 40, deep: 35, heavy: 50, wet: 80, packed: 75, hardpack: 45, icy: 10, slush: 85, mixed: 30, none: 0 } };
+
+  const mkScene = () => Object.assign(Object.create(SA.Scene), { cam: null, parts: [], peng: { x: 106, tx: 106, state: 'idle', until: 0, face: -1, home: true } });
+
+  const C = SA.Compare = {
+    t: Date.now(), win: '3d', playing: false, scenes: {}, open: {}, pickFor: null,
+    ids() { return (Store.data.compare || []).filter(id => SA.resortById[id]).slice(0, MAX); },
+    has(id) { return this.ids().includes(id); },
+    set(ids) { Store.set('compare', ids.slice(0, MAX)); this.changed(); },
+    add(id) {
+      const ids = this.ids(); if (ids.includes(id)) return true;
+      if (ids.length >= MAX) { SA.App.toast('Comparison is full (4). Remove one first.'); return false; }
+      this.set(ids.concat(id)); SA.App.toast('Added to comparison · ' + (ids.length + 1) + ' of 4'); return true;
+    },
+    toggle(id) { if (this.has(id)) this.remove(id); else this.add(id); },
+    remove(id) { this.set(this.ids().filter(x => x !== id)); },
+    move(id, d) { const ids = this.ids(), i = ids.indexOf(id), j = i + d; if (i < 0 || j < 0 || j >= ids.length) return; [ids[i], ids[j]] = [ids[j], ids[i]]; this.set(ids); },
+    replace(oldId, id) { const ids = this.ids(); if (ids.includes(id)) return; const i = ids.indexOf(oldId); if (i < 0) return; ids[i] = id; this.set(ids); },
+    changed() {
+      const ids = this.ids();
+      ids.forEach(id => { if (!this.scenes[id]) this.scenes[id] = mkScene(); });
+      SA.App.compareTray && SA.App.compareTray();
+      if (S.view === 'compare') { this.load(); this.build(); }
+    },
+    // Tier 4: compared resorts get full detail (three levels, 16 days). Loaded once, then served from memory.
+    load() {
+      for (const id of this.ids()) {
+        const r = SA.resortById[id];
+        Data.loadDetail(r).then(() => { if (S.view === 'compare') { this.syncWin(); this.build(); } }).catch(() => { this.build(); });
+        SA.Adv.load(r);
+      }
+    },
+    series(id) { const d = Data.detail[id]; return (d && d.mid) || Data.mid[id] || null; },
+    mode() { return Store.data.cmpMode || 'absolute'; },
+    // time at each resort: the same instant, or the same wall-clock time as the first column
+    timeFor(id) {
+      const ids = this.ids(); if (this.mode() !== 'local' || !ids.length) return this.t;
+      const s0 = this.series(ids[0]), s = this.series(id); if (!s0 || !s) return this.t;
+      return this.t + (s0.utcOffset - s.utcOffset) * 1000;
+    },
+    range() {
+      const n = S.now, h = WIN[this.win];
+      return [n, n + h * HOUR];
+    },
+    syncWin() {
+      const ext = this.ids().length > 0 && this.ids().every(id => { const d = Data.detail[id]; return d && (d.mid.t0 + (d.mid.n - 1) * 3600) * 1000 >= S.now + 330 * HOUR; });
+      if (this.win === '14d' && !ext) this.win = '7d';
+      document.querySelectorAll('#cmp-win button').forEach(b => { b.classList.toggle('on', b.dataset.w === this.win); b.setAttribute('aria-pressed', b.dataset.w === this.win); if (b.dataset.w === '14d') b.disabled = !ext; });
+      const [a, z] = this.range(); this.t = Math.max(a, Math.min(z, this.t));
+      const sl = $('cmp-slider'); if (sl) { sl.min = a; sl.max = Math.max(z, a + 1); sl.step = HOUR; sl.value = this.t; sl.disabled = this.win === 'now'; }
+    },
+
+    /* ---------- values at a resort's time ---------- */
+    values(id) {
+      const r = SA.resortById[id], s = this.series(id), det = Data.detail[id], t = this.timeFor(id);
+      const [, z] = this.range(), span = z - this.range()[0], tz = Math.max(t, t + span - (this.t - this.range()[0]));
+      const v = { r, s, t, ok: !!s };
+      if (!s) return v;
+      const x = ix(s, t), xe = ix(s, Math.min(tz, (s.t0 + s.n - 1) * 3600 * 1000));
+      const inRange = x >= 0 && x <= s.n - 1;
+      if (!inRange) { v.ok = false; v.outOfRange = true; return v; }
+      v.x = x; v.depth = at(s.depth, x); v.fresh = nearest(s.fresh, x); v.type = nearest(s.type, x);
+      v.p24 = sum(s.est, x - 24, x); v.p48 = sum(s.est, x - 48, x); v.p72 = sum(s.est, x - 72, x);
+      v.next = this.win === 'now' ? null : sum(s.est, x, xe); v.depthEnd = this.win === 'now' ? null : at(s.depth, xe);
+      v.slr = nearest(s.slr, x); v.rate = nearest(s.est, x); v.fl = at(s.fl, x);
+      v.Tmid = at(s.temp, x); v.Tbase = det && det.base ? at(det.base.temp, ix(det.base, t)) : null; v.Ttop = det && det.top ? at(det.top.temp, ix(det.top, t)) : null;
+      v.wind = at(s.wind, x); v.gust = at(s.gust, x); v.vis = at(s.vis, x); v.cloud = at(s.cloud, x);
+      v.conf = Snow.confidence((t - S.now) / HOUR);
+      v.utcOffset = s.utcOffset; v.fetchedAt = s.fetchedAt;
+      // daytime averages across the window, for recommendations
+      const hrs = []; const x1 = this.win === 'now' ? x : xe;
+      for (let i = Math.floor(x); i <= Math.max(Math.floor(x), Math.floor(x1)); i++) { const lh = Snow.localHour(s, (s.t0 + i * 3600) * 1000); if (this.win === 'now' || (lh >= 9 && lh <= 15)) hrs.push(i); }
+      const mean = arr => { const a = hrs.map(i => arr[i]).filter(q => q != null); return a.length ? a.reduce((p, q) => p + q, 0) / a.length : null; };
+      v.dayGust = mean(s.gust); v.dayVis = mean(s.vis);
+      v.scoreFor = style => { const a = hrs.map(i => Snow.rideScore(s, i, style, Store.data.windSens)).filter(q => q != null); return a.length ? a.reduce((p, q) => p + q, 0) / a.length : null; };
+      const home = Store.data.home; v.km = home ? Snow.haversine(home.lat, home.lon, r.lat, r.lon) : null;
+      v.adv = SA.Adv.at(r, t).filter(a => SA.Adv.rank(a) >= 2);
+      return v;
+    },
+
+    /* ---------- deterministic recommendations ---------- */
+    weights() { return Object.assign({}, DEFAULT_W, Store.data.cmpWeights || {}); },
+    recommend(V) {
+      const prefs = (Store.data.cmpPrefs && Store.data.cmpPrefs.length) ? Store.data.cmpPrefs : ['deep'];
+      const styles = [...new Set(prefs.map(p => PREFS[p].style))];
+      const viable = V.filter(v => v.ok && v.r.status !== 'closed');
+      const closed = V.filter(v => v.r.status === 'closed').map(v => v.r.name);
+      const out = { picks: [], closed, notes: [] };
+      if (viable.length < 2) { out.notes.push(viable.length ? 'Add another resort with forecast data to get recommendations.' : 'Recommendations appear when forecasts have loaded.'); return out; }
+      const q = v => { const a = styles.map(st => v.scoreFor(st)).filter(x => x != null); return a.length ? a.reduce((p, c) => p + c, 0) / a.length : null; };
+      const raw = {
+        quality: viable.map(q),
+        snow: viable.map(v => (v.fresh || 0) + (v.next || 0)),
+        terrain: viable.map(() => null),                       // no live lift or terrain feed: never guessed
+        wind: viable.map(v => v.dayGust),
+        vis: viable.map(v => v.dayVis == null ? null : Math.min(10000, v.dayVis)),
+        travel: viable.map(v => v.km),
+      };
+      const lowerBetter = { wind: true, travel: true };
+      const norm = {}, used = [], unused = [];
+      for (const [k] of CATS) {
+        const a = raw[k];
+        if (a.some(x => x == null)) { unused.push(k); continue; }
+        const lo = Math.min(...a), hi = Math.max(...a);
+        norm[k] = a.map(x => hi === lo ? 1 : (lowerBetter[k] ? (hi - x) / (hi - lo) : (x - lo) / (hi - lo)));
+        used.push(k);
+      }
+      const W = this.weights(), wsum = used.reduce((p, k) => p + (W[k] || 0), 0);
+      const label = k => CATS.find(c => c[0] === k)[1].toLowerCase();
+      if (unused.length) out.notes.push('Not scored: ' + unused.map(k => label(k) + (k === 'terrain' ? ' (no live lift or terrain data)' : k === 'travel' ? (Store.data.home ? ' (missing for a resort)' : ' (set a home location)') : ' (missing for a resort)')).join(', ') + '. Their weight is shared among the rest.');
+      const pick = (title, idx, why) => out.picks.push({ title, v: idx == null ? null : viable[idx], why });
+      const best = (arr, low) => { let bi = null; arr.forEach((x, i) => { if (x == null) return; if (bi == null || (low ? x < arr[bi] : x > arr[bi])) bi = i; }); return bi; };
+      // best powder: only where the surface is actually powder
+      const pw = viable.map(v => POWDER.has(v.type) ? v.scoreFor('powder') : null);
+      let i = best(pw);
+      pick('Best powder', i != null && pw[i] >= 50 ? i : null, i != null && pw[i] >= 50 ? this.why(viable[i], 'powder') : 'None of these has powder on the surface at this time.');
+      const cv = viable.map(v => v.scoreFor('carving')); i = best(cv);
+      pick('Best carving', i, i != null ? this.why(viable[i], 'carving') : 'No surface estimate yet.');
+      i = best(raw.vis); pick('Best visibility', i, i != null ? `${U.vis(raw.vis[i])} average daytime visibility${raw.vis.filter(x => x != null).every(x => x >= 9000) ? '; all are clear' : ''}.` : 'No visibility data.');
+      i = best(raw.wind, true); pick('Lowest wind', i, i != null ? `Daytime gusts average ${U.wind(raw.wind[i])}${viable.length > 1 ? ' (highest here ' + U.wind(Math.max(...raw.wind.filter(x => x != null))) + ')' : ''}.` : 'No wind data.');
+      pick('Most available terrain', null, 'Needs live lift and terrain status, which is not connected for any resort.');
+      i = best(raw.snow); pick('Most expected snowfall', raw.snow[i] >= 0.5 ? i : null, raw.snow[i] >= 0.5 ? `${U.snow(viable[i].next || 0)} forecast${viable[i].fresh ? ' on top of ' + U.snow(viable[i].fresh) + ' fresh' : ''}.` : 'No meaningful snowfall at any of these.');
+      i = best(raw.travel, true); pick('Shortest commute', i, i != null ? `${U.dist(raw.travel[i])} in a straight line from home (driving distance is not available).` : 'Set a home location in Settings.');
+      if (wsum > 0) {
+        const total = viable.map((v, j) => used.reduce((p, k) => p + (W[k] || 0) / wsum * norm[k][j], 0));
+        i = best(total);
+        const top = used.filter(k => norm[k][i] >= 0.99).map(label);
+        pick('Best overall match', i, `Leads on ${top.length ? top.join(', ') : 'the weighted balance'} with your weights (${used.map(k => label(k) + ' ' + Math.round((W[k] || 0) / wsum * 100) + '%').join(', ')}).`);
+        out.total = viable.map((v, j) => ({ id: v.r.id, score: Math.round(total[j] * 100) }));
+      } else pick('Best overall match', null, 'All weights are zero.');
+      return out;
+    },
+    why(v, style) {
+      const bits = [];
+      if ((v.next || 0) >= 1) bits.push(U.snow(v.next) + ' forecast');
+      if ((v.fresh || 0) >= 1) bits.push(U.snow(v.fresh) + ' fresh on the surface');
+      if (v.type) bits.push(TYPES[v.type].label.toLowerCase());
+      if (v.Tmid != null) bits.push(U.temp(v.Tmid) + ' at mid-mountain');
+      if (v.dayGust != null) bits.push((v.dayGust < 30 ? 'light' : v.dayGust < 50 ? 'moderate' : 'strong') + ' gusts (' + U.wind(v.dayGust) + ')');
+      return (style === 'powder' ? 'Best for powder: ' : 'Best for carving: ') + bits.slice(0, 4).join(', ') + '.';
+    },
+
+    /* ---------- view ---------- */
+    build() {
+      const ids = this.ids(), el = $('cmp-body'); if (!el) return;
+      this.syncWin();
+      $('cmp-count').textContent = ids.length + ' of ' + MAX;
+      document.querySelectorAll('#cmp-mode button').forEach(b => b.classList.toggle('on', b.dataset.m === this.mode()));
+      document.querySelectorAll('#cmp-units button').forEach(b => b.classList.toggle('on', b.dataset.u === Store.data.units));
+      if (!ids.length) { el.innerHTML = `<div class="empty">Pick up to four resorts to compare.<br><button class="btn" data-cmp-add>Add a resort</button></div>`; $('cmp-recs').innerHTML = ''; this.rendered = ''; return; }
+      const cols = ids.map((id, i) => `<th class="cmp-col" data-col="${id}">
+          <div class="cmp-h"><button class="cmp-name" data-cmp-replace="${id}" aria-label="Replace ${esc(SA.resortById[id].name)}"><b>${esc(SA.resortById[id].name)}</b><small>${esc(SA.resortById[id].country)}</small></button>
+          <span class="cmp-tools"><button class="mini" data-cmp-move="${id}" data-d="-1" aria-label="Move left" ${i ? '' : 'disabled'}>‹</button><button class="mini" data-cmp-move="${id}" data-d="1" aria-label="Move right" ${i < ids.length - 1 ? '' : 'disabled'}>›</button><button class="mini" data-cmp-remove="${id}" aria-label="Remove">×</button></span></div>
+          <canvas class="cmp-scene" data-scene="${id}" role="img"></canvas>
+          <div class="cmp-big num" data-big="${id}">–</div><div class="cmp-sub" data-sub="${id}"></div>
+          <div class="cmp-adv" data-adv="${id}"></div></th>`).join('') + (ids.length < MAX ? `<th class="cmp-col addcol"><button class="addbtn" data-cmp-add>+<span>Add resort</span></button></th>` : '');
+      const grp = (key, title, rows) => `<tbody class="cmp-g ${this.open[key] === false ? 'shut' : ''}" data-g="${key}"><tr class="cmp-gh"><th colspan="${ids.length + 2}"><button data-cmp-group="${key}" aria-expanded="${this.open[key] !== false}">${title}</button></th></tr>` +
+        rows.map(([k, l]) => `<tr><th scope="row">${l}</th>${ids.map(id => `<td class="num" data-m="${k}" data-r="${id}">…</td>`).join('')}${ids.length < MAX ? '<td></td>' : ''}</tr>`).join('') + '</tbody>';
+      el.innerHTML = `<div class="cmp-scroll"><table class="cmp4"><thead><tr><th class="cmp-lab"></th>${cols}</tr></thead>
+        ${grp('snow', 'Snow conditions', [['depth', 'Snow depth'], ['fresh', 'Fresh snow on top'], ['p24', 'Past 24 h'], ['p48', 'Past 48 h'], ['p72', 'Past 72 h'], ['next', 'Forecast snowfall'], ['depthEnd', 'Depth at end of window'], ['type', 'Snow quality'], ['slr', 'Snow-to-liquid ratio'], ['rate', 'Snowfall rate'], ['fl', 'Freezing level']])}
+        ${grp('wx', 'Weather', [['Tbase', 'Base temp'], ['Tmid', 'Mid-mountain temp'], ['Ttop', 'Summit temp'], ['wind', 'Wind'], ['gust', 'Gusts'], ['vis', 'Visibility'], ['pop', 'Precipitation chance'], ['cloud', 'Cloud cover'], ['conf', 'Forecast confidence']])}
+        ${grp('ops', 'Mountain operations', [['terrain', 'Terrain open'], ['liftsOpen', 'Lifts running'], ['liftsMapped', 'Lifts (mapped)'], ['trails', 'Trails open'], ['runsMapped', 'Runs (mapped)'], ['top', 'Summit'], ['base', 'Base'], ['vert', 'Vertical'], ['opstat', 'Operating status'], ['closures', 'Scheduled closures'], ['advs', 'Active advisories']])}
+        ${grp('travel', 'Travel', [['dist', 'Distance from home'], ['drive', 'Driving time'], ['roads', 'Highway conditions'], ['chains', 'Chain controls'], ['closed', 'Road closures'], ['parking', 'Parking'], ['cost', 'Trip cost']])}
+        </table></div>
+        <p class="note">Forecast values are Open-Meteo model estimates at mid-mountain unless a level is named. "Not connected" means Waddle has no live source for that resort; nothing is assumed. Lift and run counts are what is mapped in OpenStreetMap, not what is running.</p>`;
+      this.rendered = ids.join(',');
+      this.renderValues();
+    },
+    renderValues() {
+      const ids = this.ids(); if (!ids.length || this.rendered !== ids.join(',')) return;
+      const V = ids.map(id => this.values(id));
+      const NA = '<span class="na">Not connected</span>', NONE = '<span class="na">Not available</span>';
+      const fmt = {
+        depth: v => v.depth == null ? NONE : U.snow(v.depth), fresh: v => U.snow(v.fresh || 0), p24: v => U.snow(v.p24 || 0), p48: v => U.snow(v.p48 || 0), p72: v => U.snow(v.p72 || 0),
+        next: v => v.next == null ? '<span class="na">Pick a window</span>' : U.snow(v.next), depthEnd: v => v.depthEnd == null ? (this.win === 'now' ? '<span class="na">Pick a window</span>' : NONE) : U.snow(v.depthEnd),
+        type: v => v.type ? `<i class="dot" style="background:${TYPES[v.type].color}"></i>${TYPES[v.type].short}` : NONE,
+        slr: v => v.slr == null || !(v.rate > 0) ? '<span class="na">No snowfall</span>' : Math.round(v.slr) + ':1', rate: v => v.rate ? U.snow(v.rate, 1) + '/h' : '0', fl: v => v.fl == null ? NONE : U.elev(v.fl),
+        Tbase: v => v.Tbase == null ? NONE : U.temp(v.Tbase), Tmid: v => v.Tmid == null ? NONE : U.temp(v.Tmid), Ttop: v => v.Ttop == null ? NONE : U.temp(v.Ttop),
+        wind: v => v.wind == null ? NONE : U.wind(v.wind), gust: v => v.gust == null ? NONE : U.wind(v.gust), vis: v => v.vis == null ? NONE : U.vis(v.vis),
+        pop: () => '<span class="na">Not in forecast</span>', cloud: v => v.cloud == null ? NONE : Math.round(v.cloud) + '%', conf: v => v.conf ? v.conf.label : NONE,
+        terrain: () => NA, liftsOpen: () => NA, trails: () => NA, opstat: v => v.r.status === 'closed' ? '<b>Closed permanently</b><small>OpenStreetMap</small>' : NA, closures: () => NA, parking: () => NA,
+        liftsMapped: v => v.r.lifts == null ? NONE : v.r.lifts + '<small>OpenStreetMap</small>', runsMapped: v => v.r.runs == null ? NONE : v.r.runs + '<small>OpenStreetMap</small>',
+        top: v => v.r.top == null ? NONE : U.elev(v.r.top), base: v => v.r.base == null ? NONE : U.elev(v.r.base), vert: v => v.r.top == null || v.r.base == null ? NONE : U.elev(v.r.top - v.r.base),
+        advs: v => { const a = v.adv || []; if (!a.length) return SA.Adv.official[v.r.id] ? '<span class="na">None found</span>' : '<span class="na">Checking…</span>'; const sv = SA.Adv.SEV[a[0].severity]; return `<span class="sevchip" style="background:${sv.color};color:${sv.ink}">${sv.label}</span>${a.length > 1 ? ' +' + (a.length - 1) : ''}<small>${esc(a[0].title)}</small>`; },
+        dist: v => v.km == null ? '<span class="na">Set home</span>' : U.dist(v.km) + '<small>straight line</small>', drive: () => NONE,
+        roads: v => this.road(v, null), chains: v => this.road(v, 'chain'), closed: v => this.road(v, 'closed'), cost: () => NONE,
+      };
+      document.querySelectorAll('#cmp-body td[data-m]').forEach(td => {
+        const v = V[ids.indexOf(td.dataset.r)]; if (!v) return;
+        let h;
+        if (!v.s && !['liftsMapped', 'runsMapped', 'top', 'base', 'vert', 'opstat', 'terrain', 'liftsOpen', 'trails', 'closures', 'parking', 'dist', 'drive', 'cost', 'advs', 'roads', 'chains', 'closed'].includes(td.dataset.m)) h = '<span class="na">Loading…</span>';
+        else if (v.outOfRange && !['liftsMapped', 'runsMapped', 'top', 'base', 'vert'].includes(td.dataset.m)) h = '<span class="na">Outside forecast</span>';
+        else h = fmt[td.dataset.m](v);
+        if (td.innerHTML !== h) td.innerHTML = h;
+      });
+      // headline per column: new snow in the window (or depth at NOW)
+      for (const v of V) {
+        const big = document.querySelector(`[data-big="${v.r.id}"]`), sub = document.querySelector(`[data-sub="${v.r.id}"]`), adv = document.querySelector(`[data-adv="${v.r.id}"]`);
+        if (!big) continue;
+        const hb = !v.ok ? '–' : this.win === 'now' ? U.snow(v.depth || 0) : '+' + U.snow(v.next || 0);
+        const hs = !v.s ? 'Loading forecast…' : !v.ok ? 'Outside this forecast' : (this.win === 'now' ? 'deep · ' : 'new snow · ') + (v.type ? TYPES[v.type].label : 'no estimate') + ' · ' + SA.fmtTime(v.t, v.utcOffset);
+        if (big.textContent !== hb) big.textContent = hb;
+        if (sub.textContent !== hs) sub.textContent = hs;
+        const crit = (v.adv || []).filter(a => !a.predicted && SA.Adv.rank(a) >= 4)[0];
+        const ha = crit ? `<span class="sevchip" style="background:${SA.Adv.SEV.critical.color};color:${SA.Adv.SEV.critical.ink}">Critical</span> ${esc(crit.title)}` : '';
+        if (adv.innerHTML !== ha) adv.innerHTML = ha;
+      }
+      this.recsHTML(V);
+      const lbl = $('cmp-time');
+      if (lbl) {
+        const v0 = V.find(v => v.s);
+        const tt = v0 ? SA.fmtTime(this.t, v0.utcOffset) + (this.mode() === 'local' ? ' at each resort (local time of ' + v0.r.name + ')' : ' at ' + v0.r.name + ' · same moment everywhere') : '';
+        if (lbl.textContent !== tt) lbl.textContent = tt;
+      }
+    },
+    road(v, kind) {
+      const roads = (SA.Adv.list(v.r) || []).filter(a => a.category === 'road' && !a.placeholder);
+      if (!SA.Adv.Providers.caltrans.applies(v.r)) return '<span class="na">Not connected</span>';
+      if (!SA.Adv.official[v.r.id]) return '<span class="na">Checking…</span>';
+      const hit = roads.filter(a => kind === 'chain' ? /chain|R-[123]/i.test(a.title + a.description) : kind === 'closed' ? a.severity === 'critical' : true);
+      const top = hit.sort((a, b) => SA.Adv.rank(b) - SA.Adv.rank(a))[0];
+      if (!top) return kind === 'closed' ? '<span class="na">None reported</span><small>Caltrans</small>' : '<span class="na">No report</span>';
+      const sv = SA.Adv.SEV[top.stale ? 'unknown' : top.severity];
+      return `<span class="sevchip" style="background:${sv.color};color:${sv.ink}">${top.stale ? 'Outdated' : sv.label}</span><small>${esc(top.title)} · Caltrans</small>`;
+    },
+    recsHTML(V) {
+      const el = $('cmp-recs'); if (!el) return;
+      const R = this.recommend(V), W = this.weights(), wsum = Object.values(W).reduce((p, q) => p + q, 0) || 1;
+      const prefs = Store.data.cmpPrefs && Store.data.cmpPrefs.length ? Store.data.cmpPrefs : ['deep'];
+      const crit = V.filter(v => (v.adv || []).some(a => !a.predicted && SA.Adv.rank(a) >= 3));
+      const h = `
+        ${crit.length ? `<div class="cmp-alert"><b>Advisories in effect</b> (shown apart from scores): ${crit.map(v => `${esc(v.r.name)}: ${esc(v.adv.filter(a => !a.predicted)[0].title)}`).join(' · ')}</div>` : ''}
+        <div class="cmp-picks">${R.picks.map(p => `<div class="pick ${p.v ? '' : 'none'}"><small>${p.title}</small><b>${p.v ? esc(p.v.r.name) : '—'}</b><p>${esc(p.why)}</p></div>`).join('')}</div>
+        ${R.closed.length ? `<p class="note">Left out as destinations: ${R.closed.map(esc).join(', ')} (closed permanently in OpenStreetMap).</p>` : ''}
+        ${R.notes.map(n => `<p class="note">${esc(n)}</p>`).join('')}
+        <p class="note">Scores compare conditions only. They are not safety ratings.</p>
+        <details class="cmp-tune"><summary>Your priorities</summary>
+          <div class="lab">Riding style</div>
+          <div class="chips" id="cmp-prefs">${Object.entries(PREFS).map(([k, p]) => `<button class="chip ${prefs.includes(k) ? 'on' : ''}" data-pref="${k}" aria-pressed="${prefs.includes(k)}">${p.label}</button>`).join('')}</div>
+          <div class="lab">Weights <span class="note">(always total 100%)</span></div>
+          ${CATS.map(([k, l]) => `<label class="wrow"><span>${l}</span><input type="range" min="0" max="100" step="5" value="${W[k]}" data-w="${k}"><b class="num">${Math.round(W[k] / wsum * 100)}%</b></label>`).join('')}
+          <button class="btn quiet" id="cmp-wreset">Default weights</button>
+        </details>`;
+      if (el.dataset.h !== h) {
+        const open = el.querySelector('details.cmp-tune') && el.querySelector('details.cmp-tune').open;
+        el.dataset.h = h; el.innerHTML = h;
+        if (open) el.querySelector('details.cmp-tune').open = true;
+      }
+    },
+    frame(time, dt) {
+      if (this.playing) {
+        const [a, z] = this.range(); let t = this.t + dt * (z - a) / 20; if (t > z) t = a; this.t = t;
+        const sl = $('cmp-slider'); if (sl) sl.value = t;
+      }
+      const ids = this.ids(); if (!ids.length) return;
+      if (this.rendered !== ids.join(',')) this.build();
+      this.renderValues();
+      // shared scale: every mini scene uses the camera for the deepest snow among the compared resorts
+      const states = ids.map(id => { const s = this.series(id); if (!s) return null; const t = this.timeFor(id), x = ix(s, t), xn = ix(s, S.now); if (x < 0 || x > s.n - 1) return null; const st = SA.Forecast.sceneState(s, x, xn, Math.abs(t - S.now) < 30 * 60e3); st.localHour = ((t / 1000 + s.utcOffset) % 86400 + 86400) % 86400 / 3600; st.compact = true; return st; });
+      const deep = Math.max(0, ...states.filter(Boolean).map(st => Math.max(st.depth || 0, st.depthNow || 0)));
+      // and one width for the camera, so columns of different widths still share a vertical scale
+      const camW = Math.min(...[...document.querySelectorAll('canvas[data-scene]')].map(c => c.clientWidth || 1e9));
+      ids.forEach((id, i) => {
+        const c = document.querySelector(`canvas[data-scene="${id}"]`); if (!c) return;
+        const w = c.clientWidth, h = c.clientHeight; if (!w || !h) return;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+        const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const st = states[i];
+        if (!st) { ctx.fillStyle = '#74c4fb'; ctx.fillRect(0, 0, w, h); return; }
+        st.camDepth = deep; st.camW = camW;
+        const sc = this.scenes[id] || (this.scenes[id] = mkScene());
+        sc.draw(ctx, w, h, st, time, dt, SA.reduced());
+        c.setAttribute('aria-label', SA.resortById[id].name + ': snow depth ' + (st.depth == null ? 'unknown' : U.snow(st.depth)) + ' on a scale shared by all compared resorts.');
+      });
+    },
+    animating() { return this.playing || (!SA.reduced() && this.ids().some(id => this.series(id))); },
+
+    /* ---------- save and share ---------- */
+    url() {
+      const p = new URLSearchParams({ ids: this.ids().join(','), mode: this.mode(), win: this.win });
+      return location.origin + location.pathname + '#compare?' + p.toString();
+    },
+    fromHash(h) {
+      const q = h.split('?')[1]; if (!q) return false;
+      const p = new URLSearchParams(q), ids = (p.get('ids') || '').split(',').filter(id => SA.resortById[id]).slice(0, MAX);
+      if (ids.length) Store.set('compare', ids);
+      if (p.get('mode') === 'local' || p.get('mode') === 'absolute') Store.set('cmpMode', p.get('mode'));
+      if (WIN[p.get('win')] != null) this.win = p.get('win');
+      history.replaceState(null, '', '#compare');
+      return true;
+    },
+    save() {
+      const ids = this.ids(); if (ids.length < 2) { SA.App.toast('Add at least two resorts first.'); return; }
+      const list = (Store.data.cmpSaved || []).filter(x => x.ids.join(',') !== ids.join(','));
+      list.unshift({ ids, mode: this.mode(), name: ids.map(id => SA.resortById[id].name).join(' vs '), at: Date.now() });
+      Store.set('cmpSaved', list.slice(0, 12)); this.savedList(); SA.App.toast('Comparison saved on this device');
+    },
+    savedList() {
+      const el = $('cmp-saved'); if (!el) return;
+      const list = Store.data.cmpSaved || [];
+      el.innerHTML = list.length ? '<div class="lab">Saved comparisons</div>' + list.map((x, i) => `<div class="savedrow"><button class="linky" data-cmp-load="${i}">${esc(x.name)}</button><button class="mini" data-cmp-del="${i}" aria-label="Delete">×</button></div>`).join('') : '';
+    },
+    async share() {
+      const u = this.url();
+      try { if (navigator.share) { await navigator.share({ title: 'Waddle comparison', url: u }); return; } } catch (e) { return; }
+      try { await navigator.clipboard.writeText(u); SA.App.toast('Link copied'); } catch (e) { prompt('Copy this link', u); }
+    },
+
+    /* ---------- picker ---------- */
+    picker(replaceId) {
+      this.pickFor = replaceId || null;
+      $('cmpk-title').textContent = replaceId ? 'Replace ' + SA.resortById[replaceId].name : 'Add a resort';
+      $('cmpk-q').value = ''; this.pickList(''); $('dlg-cmpk').showModal(); setTimeout(() => $('cmpk-q').focus(), 50);
+    },
+    pickList(q) {
+      const st = Store.data, ids = this.ids(), row = r => `<button class="pickrow" data-pick="${r.id}" ${ids.includes(r.id) ? 'disabled' : ''}><b>${esc(r.name)}</b><small>${esc((r.subdiv ? r.subdiv + ', ' : '') + r.country)}${ids.includes(r.id) ? ' · already compared' : ''}</small></button>`;
+      let h = '';
+      if (q) { const hits = SA.World.search(q, 12); h = hits.length ? hits.map(row).join('') : '<div class="empty">No ski area matches.</div>'; }
+      else {
+        const sec = (t, list) => list.length ? `<div class="lab">${t}</div>` + list.map(row).join('') : '';
+        const favs = st.favorites.map(id => SA.resortById[id]).filter(Boolean);
+        const rec = (st.recent || []).map(id => SA.resortById[id]).filter(r => r && !st.favorites.includes(r.id)).slice(0, 6);
+        const top = SA.RESORTS.map(r => ({ r, s: Data.series(r.id) })).filter(o => o.s).map(o => ({ r: o.r, v: sum(o.s.est, ix(o.s, S.now), ix(o.s, S.now) + 72) || 0 })).sort((a, b) => b.v - a.v).slice(0, 6).map(o => o.r);
+        h = sec('Favorites', favs) + sec('Recently viewed', rec) + sec('Most snow in 3 days (loaded forecasts)', top) || '<div class="empty">Search for any ski area.</div>';
+      }
+      $('cmpk-list').innerHTML = h;
+    },
+
+    bind() {
+      const v = $('v-compare');
+      v.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.cmpRemove) this.remove(b.dataset.cmpRemove);
+        else if (b.dataset.cmpMove) this.move(b.dataset.cmpMove, +b.dataset.d);
+        else if (b.dataset.cmpReplace) this.picker(b.dataset.cmpReplace);
+        else if (b.hasAttribute('data-cmp-add')) this.picker(null);
+        else if (b.dataset.cmpGroup) { const k = b.dataset.cmpGroup; this.open[k] = this.open[k] === false; b.closest('tbody').classList.toggle('shut', this.open[k] === false); b.setAttribute('aria-expanded', this.open[k] !== false); }
+        else if (b.dataset.pref) { let p = (Store.data.cmpPrefs || ['deep']).slice(); p = p.includes(b.dataset.pref) ? p.filter(x => x !== b.dataset.pref) : p.concat(b.dataset.pref); Store.set('cmpPrefs', p); this.renderValues(); }
+        else if (b.id === 'cmp-wreset') { Store.set('cmpWeights', null); this.renderValues(); }
+        else if (b.dataset.cmpLoad != null) { const x = (Store.data.cmpSaved || [])[+b.dataset.cmpLoad]; if (x) { Store.set('cmpMode', x.mode); this.set(x.ids); } }
+        else if (b.dataset.cmpDel != null) { const l = (Store.data.cmpSaved || []).slice(); l.splice(+b.dataset.cmpDel, 1); Store.set('cmpSaved', l); this.savedList(); }
+        else if (b.dataset.w && b.closest('#cmp-win')) { this.win = b.dataset.w; if (this.win === 'now') this.t = S.now; this.syncWin(); this.renderValues(); SA.App.render(); }
+        else if (b.dataset.m && b.closest('#cmp-mode')) { Store.set('cmpMode', b.dataset.m); this.build(); }
+        else if (b.dataset.u && b.closest('#cmp-units')) { Store.set('units', b.dataset.u); SA.App.settingsLabels && SA.App.settingsLabels(); this.build(); SA.App.refreshLists && SA.App.refreshLists(); }
+        else if (b.id === 'cmp-play') { this.playing = !this.playing; b.classList.toggle('on', this.playing); b.setAttribute('aria-label', this.playing ? 'Pause' : 'Play'); SA.App.render(); }
+        else if (b.id === 'cmp-save') this.save();
+        else if (b.id === 'cmp-share') this.share();
+        SA.App.render();
+      });
+      v.addEventListener('input', e => {
+        if (e.target.id === 'cmp-slider') { this.playing = false; this.t = +e.target.value; SA.App.render(); }
+        else if (e.target.dataset.w) { const W = this.weights(); W[e.target.dataset.w] = +e.target.value; Store.set('cmpWeights', W); this.renderValues(); }
+      });
+      $('cmpk-q').addEventListener('input', e => this.pickList(e.target.value.trim()));
+      $('cmpk-list').addEventListener('click', e => {
+        const b = e.target.closest('[data-pick]'); if (!b) return;
+        if (this.pickFor) this.replace(this.pickFor, b.dataset.pick); else this.add(b.dataset.pick);
+        $('dlg-cmpk').close();
+      });
+      this.savedList();
+    },
+  };
+})(window.SA);
+</script>
 <script>/* App controller: three tabs, render loop, search, map filters, discovery, favorites, alerts, settings. */
 (function (SA) {
   'use strict';
@@ -2318,7 +3009,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
   const $ = id => document.getElementById(id);
   const POWDER = new Set(['dry', 'deep', 'heavy']);
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const VIEWS = ['explore', 'forecast', 'favorites'];
+  const VIEWS = ['explore', 'forecast', 'compare', 'favorites'];
   const WINH = { 24: '24 hours', 72: '3 days', 168: '7 days' };
 
   SA.fmtTime = function (ms, offSec) {
@@ -2342,6 +3033,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     async init() {
       Store.load(); this.theme();
       await SA.Cache.open();
+      await SA.World.load();
       this.bind();
       F.init();
       await M.init();
@@ -2352,10 +3044,42 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       this.load(false).then(() => this.loadAdvisories());
       setInterval(() => this.tick(), 60e3);
     },
+    toast(msg) {
+      const el = $('toast'); el.textContent = msg; el.classList.add('on');
+      clearTimeout(this.toastT); this.toastT = setTimeout(() => el.classList.remove('on'), 2200);
+    },
+    compareTray() {
+      const n = SA.Compare.ids().length, el = $('cmptray');
+      el.hidden = !n || S.view === 'compare';
+      $('cmptray-n').textContent = n;
+      const b = $('cmpbadge'); b.hidden = !n; b.textContent = n;
+    },
     theme() { const t = Store.data.theme; if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; },
-    load(force) {
-      const fav = new Set(Store.data.favorites);
-      return Data.loadOverview(SA.RESORTS.slice().sort((a, b) => (fav.has(b.id) - fav.has(a.id))), force);
+    /* Tier 4 + popular: forecasts kept fresh while the app is open. Everything else loads on demand
+       (map viewport, search, preview, comparison), so adding ski areas adds no background requests. */
+    priority() {
+      const st = Store.data, ids = new Set([...(st.compare || []), ...st.favorites, ...(st.recent || []).slice(0, 8)]);
+      if (F.r) ids.add(F.r.id);
+      const out = [...ids].map(id => SA.resortById[id]).filter(Boolean);
+      for (const r of SA.RESORTS) if (r.curated && !ids.has(r.id)) out.push(r);
+      return out;
+    },
+    load(force) { return Data.loadOverview(this.priority(), force); },
+    /* Tier 2: when zoomed to a region, the largest visible resorts without a forecast (at most 40),
+       600 ms after the map stops moving; a newer view cancels the queued part of an older one. */
+    loadView() {
+      clearTimeout(this.viewTimer);
+      this.viewTimer = setTimeout(() => {
+        if (S.view !== 'explore' || M.zu() < 12) return;
+        const want = [];
+        for (const r of SA.RESORTS) {
+          if (Data.mid[r.id] || Data.inflight[r.id] || !SA.passesDir(r)) continue;
+          const [x, y] = M.screen(r); if (x < 0 || y < 0 || x > M.W || y > M.H) continue;
+          want.push(r);
+        }
+        want.sort((a, b) => b.size - a.size);
+        if (want.length) Data.loadOverview(want.slice(0, 40), false, { replace: true });
+      }, 600);
     },
     loadAdvisories() {
       this.advAt = Date.now();
@@ -2384,8 +3108,9 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       }
       if (S.view === 'explore') M.draw(time);
       else if (S.view === 'forecast' && F.r) F.frame(time, dt);
+      else if (S.view === 'compare') SA.Compare.frame(time, dt);
       const live = !document.hidden && !SA.reduced();
-      const anim = S.playing || (live && ((S.view === 'explore' && M.snowing) || (S.view === 'forecast' && F.r && F.series())));
+      const anim = S.playing || (S.view === 'compare' && SA.Compare.playing) || (live && ((S.view === 'explore' && M.snowing) || (S.view === 'forecast' && F.r && F.series()) || (S.view === 'compare' && SA.Compare.animating())));
       if (anim) this.render(); else this.lastFrame = 0;
     },
     setTime(t) { const [a, z] = SA.winRange(); S.t = Math.max(a, Math.min(z, t)); this.render(); },
@@ -2404,13 +3129,16 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
 
     /* ---------- navigation ---------- */
     route() {
-      const v = (location.hash || '#explore').slice(1);
+      if ((location.hash || '').startsWith('#compare?')) SA.Compare.fromHash(location.hash);
+      const v = (location.hash || '#explore').slice(1).split('?')[0];
       S.view = VIEWS.includes(v) ? v : 'explore'; document.body.dataset.view = S.view;
       document.querySelectorAll('.view').forEach(e => e.classList.toggle('on', e.id === 'v-' + S.view));
       document.querySelectorAll('nav.tabs a').forEach(a => { a.classList.toggle('on', a.dataset.v === S.view); if (a.dataset.v === S.view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
       if (S.view === 'explore') M.resize();
       if (S.view === 'forecast' && !F.r) this.emptyForecast();
       if (S.view !== 'forecast') this.pause();
+      if (S.view === 'compare') { SA.Compare.load(); SA.Compare.build(); }
+      this.compareTray();
       this.buildLists(); this.render();
     },
     openResort(id) {
@@ -2431,6 +3159,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     },
     preview(id) {
       S.sel = id; const el = $('preview'), r = id && SA.resortById[id];
+      if (r && !Data.series(r.id)) Data.loadOverview([r]);
       el.classList.toggle('on', !!r); $('discoverbtn').style.display = r ? 'none' : '';
       if (r) this.previewFill(); this.render();
     },
@@ -2442,13 +3171,14 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
         ${f ? `<div class="pv-num num">+${U.snow(f.upcoming)}<small>next ${WINH[win]} · ${U.snow(f.depth)} deep</small></div><div class="pv-q">${f.type ? `<i class="dot" style="background:${TYPES[f.type].color}"></i>${TYPES[f.type].label}<span class="note">estimated now</span>` : '<span class="note">No surface estimate</span>'}</div>`
           : `<div class="pv-q" style="margin-top:10px"><span class="note">${Data.status.state === 'loading' ? 'Loading forecast…' : 'No forecast data loaded'}</span></div>`}
         ${(() => { const fl = SA.Adv.flag(r); if (!fl) return ''; const sv = SA.Adv.SEV[fl.severity]; return `<div class="pv-q" style="margin-top:-4px"><span class="sevchip" style="background:${sv.color};color:${sv.ink}">${sv.label}</span>${esc(fl.title)}${fl.predicted ? '<span class="note">predicted</span>' : ''}</div>`; })()}
-        <div class="pv-actions"><button class="btn" data-id="${r.id}">Open forecast</button></div>`;
+        <div class="pv-actions"><button class="btn" data-id="${r.id}">Open forecast</button><button class="btn quiet ${SA.Compare.has(r.id) ? 'on' : ''}" data-cmp="${r.id}" aria-pressed="${SA.Compare.has(r.id)}">${SA.Compare.has(r.id) ? '✓ Comparing' : '+ Compare'}</button></div>`;
       const el = $('preview'); if (el.innerHTML !== h) el.innerHTML = h;
     },
 
     credit() {
       const T = SA.Terrain, el = $('mapcredit'); if (!el) return;
-      const t = T.ok ? 'Terrain: Mapzen / AWS Open Data · Borders: Natural Earth' : T.failed >= 4 ? 'Terrain layer could not be loaded · Borders: Natural Earth' : 'Borders: Natural Earth';
+      const ski = SA.World.state === 'world' ? ' · Ski areas © OpenStreetMap contributors, OpenSkiMap (ODbL)' : '';
+      const t = (T.ok ? 'Terrain: Mapzen / AWS Open Data · Borders: Natural Earth' : T.failed >= 4 ? 'Terrain layer could not be loaded · Borders: Natural Earth' : 'Borders: Natural Earth') + ski;
       if (el.textContent !== t) el.textContent = t;
     },
 
@@ -2542,7 +3272,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       const st = Data.status, el = $('status');
       let h = '', err = false;
       if (st.state === 'loading') h = `Loading forecasts… ${st.loaded} of ${st.total}`;
-      else if (st.state === 'ready') { const age = Math.round((Date.now() - st.fetchedAt) / 60e3); h = `Live forecast · ${st.total} resorts · ${age < 1 ? 'just now' : age + ' min ago'}`; }
+      else if (st.state === 'ready') { const age = Math.round((Date.now() - st.fetchedAt) / 60e3), n = Object.keys(Data.mid).length; h = `Live forecast · ${n.toLocaleString()} resorts loaded · ${age < 1 ? 'just now' : age + ' min ago'}` + (S.view === 'explore' && M.zu && M.zu() < 12 ? ' · zoom in for more' : ''); }
       else if (st.state === 'partial' || st.state === 'error') {
         err = true; const e = st.error || {};
         const why = e.kind === 'network' ? "The weather service (Open-Meteo) can't be reached from here. Check your connection. If this page is inside another app's preview, open it in a regular browser tab."
@@ -2565,7 +3295,8 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       if ($('dlg-filters').open) this.filterLabels();
     },
     row(r, v, sub, extra) {
-      return `<button data-id="${r.id}"><span class="nm"><b>${esc(r.name)}</b><small>${esc(extra || r.country)}</small></span><span class="v num">${esc(v)}<small>${esc(sub || '')}</small></span></button>`;
+      const on = SA.Compare.has(r.id);
+      return `<div class="rrow"><button data-id="${r.id}"><span class="nm"><b>${esc(r.name)}</b><small>${esc(extra || ((r.subdiv ? r.subdiv + ', ' : '') + r.country))}</small></span><span class="v num">${esc(v)}<small>${esc(sub || '')}</small></span></button><button class="mini ${on ? 'on' : ''}" data-cmp="${r.id}" aria-label="${on ? 'Remove from' : 'Add to'} comparison">${on ? '✓' : '+'}</button></div>`;
     },
     discover() {
       const st = Store.data, rows = SA.RESORTS.map(r => ({ r, s: Data.series(r.id) })).filter(o => o.s), el = $('discover');
@@ -2624,19 +3355,9 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
         }
       }
       $('powderdays').innerHTML = days.length ? days.sort((a, b) => a.t - b.t).slice(0, 8).map(d => d.h).join('') : `<div class="empty">${favs.length ? 'No powder mornings in the next 7 days at your favorites.' : 'Save a resort to see its powder days here.'}</div>`;
-      // compare
-      const cols = favs.slice(0, 5).map(r => ({ r, s: Data.series(r.id) }));
-      if (cols.length < 2) $('compare').innerHTML = '<div class="empty">Save two or more resorts to compare them side by side.</div>';
-      else {
-        const cell = fn => cols.map(c => `<td class="num">${c.s ? fn(c.s, ix(c.s, S.now), c.r) : '…'}</td>`).join('');
-        const rows = [
-          ['Estimated surface', (s, x) => { const t = nearest(s.type, x); return t ? `<i class="dot" style="background:${TYPES[t].color};margin-right:6px"></i>${TYPES[t].short}` : '–'; }],
-          [STYLES[st.style].label + ' score', (s, x) => { const v = Snow.rideScore(s, x, st.style, st.windSens); return v == null ? '–' : v + ' / 100'; }],
-          ['New snow, 24 hours', (s, x) => U.snow(sum(s.est, x, x + 24))], ['New snow, 3 days', (s, x) => U.snow(sum(s.est, x, x + 72))], ['New snow, 7 days', (s, x) => U.snow(sum(s.est, x, x + 168))],
-          ['Model depth', (s, x) => U.snow(at(s.depth, x))], ['Temperature', (s, x) => U.temp(at(s.temp, x)) + U.tempUnit().slice(1)], ['Wind', (s, x) => U.wind(at(s.wind, x))],
-        ];
-        $('compare').innerHTML = `<table class="cmp"><thead><tr><th></th>${cols.map(c => `<th>${esc(c.r.name)}</th>`).join('')}</tr></thead><tbody>${rows.map(([l, fn]) => `<tr><th>${l}</th>${cell(fn)}</tr>`).join('')}</tbody></table><p class="note">Mid-mountain, right now.${favs.length > 5 ? ' Showing your first five favorites.' : ''}</p>`;
-      }
+      // compare: hand the first four favorites to the comparison screen
+      $('compare').innerHTML = favs.length < 2 ? '<div class="empty">Save two or more resorts to compare them side by side.</div>'
+        : `<button class="btn" data-cmp-favs>Compare ${favs.length > 4 ? 'first four' : 'these ' + favs.length} favorites</button>`;
       $('alerts').innerHTML = st.alerts.length ? st.alerts.map(a => this.alertRow(a)).join('') : '<div class="empty">No alerts yet. Open a resort and press the bell.</div>';
     },
     alertState(a) { const s = Data.series(a.resortId); if (!s) return null; const x = ix(s, S.now), v = sum(s.est, x, x + a.hours); return v == null ? null : { v, hit: v >= a.cm }; },
@@ -2658,13 +3379,15 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     filterLabels() {
       const F2 = S.filters, st = Store.data;
       $('f-snow-v').textContent = F2.minSnow ? U.snow(F2.minSnow, 0) + ' or more' : 'any amount';
-      const active = (F2.minSnow > 0) + (F2.types.size > 0) + (F2.adv !== 'any');
+      const active = (F2.minSnow > 0) + (F2.types.size > 0) + (F2.adv !== 'any') + (F2.kinds.size < 4) + F2.closed;
+      document.querySelectorAll('#f-kind button').forEach(b => { b.classList.toggle('on', F2.kinds.has(b.dataset.k)); b.setAttribute('aria-pressed', F2.kinds.has(b.dataset.k)); });
+      document.querySelectorAll('#f-closed button').forEach(b => b.classList.toggle('on', (b.dataset.c === 'show') === F2.closed));
       document.querySelectorAll('#f-adv button').forEach(b => b.classList.toggle('on', b.dataset.a === F2.adv));
       $('filterlbl').textContent = 'Filters' + (active ? ' · ' + active : '');
       document.querySelectorAll('#f-types button').forEach(b => { b.classList.toggle('on', F2.types.has(b.dataset.t)); b.setAttribute('aria-pressed', F2.types.has(b.dataset.t)); });
       document.querySelectorAll('#overlay button').forEach(b => b.classList.toggle('on', b.dataset.o === st.overlay));
       document.querySelectorAll('#mapwin button').forEach(b => b.classList.toggle('on', +b.dataset.h === (st.mapWin || 72)));
-      $('f-count').textContent = SA.RESORTS.filter(r => SA.passes(r, SA.info(r))).length + ' of ' + SA.RESORTS.length + ' resorts shown';
+      $('f-count').textContent = SA.RESORTS.filter(r => SA.passes(r, SA.info(r))).length.toLocaleString() + ' of ' + SA.RESORTS.length.toLocaleString() + ' ski areas shown';
       const base = ' White terrain on the map is a seasonal illustration, not snow data.';
       $('legend').textContent = (st.overlay === 'snow' ? 'Badge colour is the estimated surface now. The snow piled on a badge grows with new snow in the chosen window. Falling flakes mean it is snowing now.'
         : st.overlay === 'depth' ? 'The snow piled on a badge grows with the model snow depth now at mid-mountain. A brown centre means no modeled snow.'
@@ -2699,9 +3422,14 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       $('menubtn').addEventListener('click', openSettings); $('fc-menu').addEventListener('click', openSettings);
       $('filterbtn').addEventListener('click', () => { this.filterLabels(); $('dlg-filters').showModal(); });
       $('discoverbtn').addEventListener('click', () => { this.discover(); $('dlg-discover').showModal(); });
+      SA.Compare.bind();
+      $('fc-cmp').addEventListener('click', () => { if (!F.r) return; SA.Compare.toggle(F.r.id); const on = SA.Compare.has(F.r.id); $('fc-cmp').classList.toggle('on', on); $('fc-cmp').setAttribute('aria-pressed', on); this.compareTray(); });
       // any resort row, anywhere
       document.body.addEventListener('click', e => {
         const op = e.target.closest('[data-open="search"]'); if (op) { openSearch(); return; }
+        const cm = e.target.closest('[data-cmp]'); if (cm) { SA.Compare.toggle(cm.dataset.cmp); SA.haptic(8); this.previewFill(); this.compareTray(); const fb = $('fc-cmp'); if (F.r && fb) { const on = SA.Compare.has(F.r.id); fb.classList.toggle('on', on); fb.setAttribute('aria-pressed', on); } if (cm.classList.contains('mini')) { cm.classList.toggle('on', SA.Compare.has(cm.dataset.cmp)); cm.textContent = SA.Compare.has(cm.dataset.cmp) ? '✓' : '+'; } return; }
+        if (e.target.closest('[data-cmp-favs]')) { SA.Compare.set(st.favorites.filter(id => SA.resortById[id]).slice(0, 4)); location.hash = 'compare'; return; }
+        if (e.target.closest('#cmptray')) { location.hash = 'compare'; return; }
         const fv = e.target.closest('[data-fav]'); if (fv) { Store.toggle('favorites', fv.dataset.fav); SA.haptic(8); this.buildLists(); this.render(); return; }
         const del = e.target.closest('[data-del]'); if (del) { st.alerts = st.alerts.filter(a => a.id !== del.dataset.del); Store.save(); this.alertList(); this.buildLists(); this.render(); return; }
         const b = e.target.closest('[data-id]'); if (b) this.openResort(b.dataset.id);
@@ -2711,9 +3439,9 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       q.addEventListener('input', () => {
         const v = norm(q.value.trim());
         if (!v) { res.innerHTML = ''; return; }
-        const hits = SA.RESORTS.filter(r => norm(r.name).includes(v) || norm(r.country).includes(v)).slice(0, 8);
+        const hits = SA.World.search(q.value.trim(), 8);
         res.innerHTML = hits.length ? hits.map(r => { const f = SA.info(r); return this.row(r, f ? '+' + U.snow(f.upcoming) : '', f ? 'next ' + WINH[st.mapWin || 72] : ''); }).join('')
-          : `<div class="empty">No resort matches. Waddle covers ${SA.RESORTS.length} major resorts.</div>`;
+          : `<div class="empty">No ski area matches. Waddle lists ${SA.RESORTS.length.toLocaleString()} ski areas${SA.World.state === 'world' ? ' mapped in OpenStreetMap' : ''}.</div>`;
       });
       q.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = res.querySelector('button'); if (b) b.click(); } });
       // map filters
@@ -2722,8 +3450,10 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       $('mapwin').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { Store.set('mapWin', +b.dataset.h); this.filterLabels(); this.buildLists(); this.render(); } });
       $('f-snow').addEventListener('input', e => { S.filters.minSnow = +e.target.value; this.filterLabels(); this.render(); });
       $('f-types').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const T = S.filters.types; T.has(b.dataset.t) ? T.delete(b.dataset.t) : T.add(b.dataset.t); this.filterLabels(); this.render(); });
+      $('f-kind').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; const K = S.filters.kinds; K.has(b.dataset.k) ? K.delete(b.dataset.k) : K.add(b.dataset.k); this.filterLabels(); this.render(); this.loadView(); });
+      $('f-closed').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { S.filters.closed = b.dataset.c === 'show'; this.filterLabels(); this.render(); } });
       $('f-adv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.filters.adv = b.dataset.a; this.filterLabels(); this.render(); } });
-      $('f-reset').addEventListener('click', () => { S.filters = { minSnow: 0, types: new Set(), adv: 'any' }; $('f-snow').value = 0; this.filterLabels(); this.render(); });
+      $('f-reset').addEventListener('click', () => { S.filters = { minSnow: 0, types: new Set(), adv: 'any', kinds: new Set(['alpine', 'hill', 'nordic', 'indoor']), closed: false }; $('f-snow').value = 0; this.filterLabels(); this.render(); });
       this.filterLabels();
       // forecast controls
       $('play').addEventListener('click', () => { S.playing = !S.playing; if (S.playing) { const [a, z] = SA.winRange(); if (S.t >= z - 60e3) S.t = a; } SA.haptic(8); this.render(); });
@@ -2749,7 +3479,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
       $('set-advcats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.advCats[b.dataset.c] = !st.advCats[b.dataset.c]; Store.save(); this.settingsLabels(); this.buildLists(); } });
       $('set-wind').addEventListener('input', e => { Store.set('windSens', +e.target.value); this.settingsLabels(); this.render(); });
       const hp = $('homepick');
-      hp.innerHTML = '<option value="">…or pick a home resort</option>' + SA.RESORTS.slice().sort((a, b) => a.name.localeCompare(b.name)).map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('');
+      hp.innerHTML = '<option value="">…or pick a home resort</option>' + SA.RESORTS.filter(r => r.curated).sort((a, b) => a.name.localeCompare(b.name)).map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('');
       hp.addEventListener('change', e => { const r = SA.resortById[e.target.value]; if (r) { Store.set('home', { lat: r.lat, lon: r.lon, label: 'near ' + r.name }); this.settingsLabels(); } });
       $('locate').addEventListener('click', () => {
         const note = $('homenote');

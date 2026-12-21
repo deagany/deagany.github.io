@@ -1,5 +1,60 @@
 # Changelog
 
+## 0.04.1 — 2026-12-21 (preview)
+
+Resort comparison, worldwide coverage and data optimization. Published at /waddle-next; /waddle stays on 0.02.
+
+### Added
+- **World directory:** 4,813 named, located ski areas in the app (6,870 records imported) from OpenSkiMap /
+  OpenStreetMap via openskistats (ODbL). Types (alpine, local hill, Nordic, indoor), permanent status
+  (operating / closed / unknown), alternate names in original scripts, transliterations, region, lifts and runs mapped.
+  Waddle's 144 original resorts keep their ids, favorites and links (131 matched automatically, 11 by hand-checked
+  pairs, 2 kept as Waddle-only records).
+- **Import pipeline** (`tools/import_world.py`): schema validation, name splitting by script, permanent ids in
+  `import/registry.json`, idempotent re-runs (same ids on re-import, tested), duplicate flags (44 pairs, never merged),
+  interconnected areas (245), missing-upstream flags (records kept), manual corrections (`import/overrides.json`),
+  run history, coverage report (`docs/coverage-report.md`).
+- **Database** (`server/db/migrations/0001–0003`, `tools/load_db.py`): PostgreSQL + PostGIS schema for resorts, lifts,
+  runs, imports, corrections, weather cache, refresh locks, circuit breakers, usage, pricing, budgets, demand tiers,
+  regional summaries and per-user comparisons/favorites with row-level security. Typo-tolerant multilingual search
+  (`search_resorts`) and `nearby_resorts`. Loaded and queried on a local PostGIS 3.4 / PostgreSQL 16.
+- **Comparison** (new Compare tab): up to four resorts; add from the map card, forecast screen, search, rankings,
+  favorites or recently viewed; remove, replace, reorder; save on the device; share by link. Miniature snow scenes on
+  one shared scale; shared timeline (Now, 24H, 3D, 7D, 14D) with play and scrub; "Same moment" and
+  "Same local time" modes; unit switch; metrics in four expandable groups (snow, weather, operations, travel)
+  with "Not connected" / "Not available" instead of guesses.
+- **Recommendations:** deterministic scores for best powder, carving, visibility, lowest wind, most expected snowfall,
+  shortest commute (straight line) and best overall match. Riding-style choices and adjustable weights that always
+  total 100%. Missing categories are dropped and explained; closed areas are excluded; advisories are shown apart
+  from scores; scores are labelled as not safety ratings.
+- **Demand-based weather:** start-up loads only popular, favorite, compared and recently viewed resorts; zooming into a
+  region loads at most 40 more after the map stops; per-resort cache keys; concurrent requests merged.
+- **Map:** world-scale clustering for 4,800 areas, type and closed-area filters, mapped runs (by difficulty) and lifts at
+  local zoom, fetched per resort only at that zoom.
+- **Search:** typos, other scripts (ニセコ, 용평), transliterations, region and country.
+- **Forecast screen:** "About this ski area" with mapped facts, website and source; compare button.
+- **Server (not deployed):** Supabase Edge Functions `forecast` (shared cache, provider-cell keys, request merging across
+  instances, stale-while-revalidate, retries with back-off, circuit breaker, budget guard, ETags, CORS), `/summary`
+  (regional summaries from cache only), `/watch` (compact summaries using the same snow model), and `admin`
+  (protected usage data). Admin dashboard page and cost simulator. `.env.example`.
+- **Apple Watch:** SwiftUI source for favorites, detail and two-resort comparison (Digital Crown or swipe), offline cache,
+  hourly background refresh. Not built.
+- **Docs:** `docs/architecture-audit.md`, `data-optimization.md`, `cost-projections.md`, `data-providers.md`,
+  `coverage-report.md`.
+
+### Changed
+- US advisories now recognise resorts by country code (the directory says "United States").
+- Original resorts take elevations from mapped runs unless the mapped range is far smaller than the hand-checked one.
+
+### Not done
+- Server not deployed: needs your Supabase project (connect Supabase and approve).
+- No accounts yet, so comparisons are saved on the device only.
+- No live lift, terrain, trail, parking, snow-report or webcam feeds; no driving distance or time (no routing service).
+- Precipitation probability is not requested from the provider, so it shows "Not in forecast".
+- ~1,200 upstream ski areas without coordinates are not shown.
+- MapLibre/PMTiles map not adopted (see docs/data-providers.md).
+- Real-traffic cache hit rate, device frame rate and real provider behaviour not measured.
+
 ## 0.03 — 2026-12-21 (preview)
 
 Resort warnings, closures and travel advisories. Published first at /waddle-next; /waddle stays on 0.02 until approved.
