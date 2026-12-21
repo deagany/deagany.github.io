@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Driftline snow atlas</title>
+<title>Waddle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,500;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Driftline 0.02: big type, few controls. Jacket orange is the one action colour; pine teal marks data. */
+  /* Waddle 0.02: big type, few controls. Jacket orange is the one action colour; pine teal marks data. */
   --bg:#f5f8ff; --surface:#ffffff; --raised:#eef2fd; --line:#dde3f6; --text:#141a4d; --muted:#5b6494;
   --accent:#ff6a45; --on-accent:#3a1206; --pine:#0e7f8e; --good:#0e9c80; --warn:#d9480f;
   --display:'Fredoka','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;
@@ -182,9 +182,9 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
 </head>
 <body>
 <header>
-  <div class="brand" aria-label="Driftline">
+  <div class="brand" aria-label="Waddle">
     <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#74c4fb"/><path d="M0 26h32v6H0z" fill="#fff"/><ellipse cx="13" cy="19" rx="6.5" ry="8.5" fill="#243267"/><ellipse cx="12" cy="20.5" rx="4" ry="5.8" fill="#fbf1e2"/><circle cx="11" cy="14.5" r="1" fill="#243267"/><path d="M8 16l-4.5-1 4.5-1.6z" fill="#ff7a3d"/><rect x="22" y="9" width="6" height="18" rx="3" fill="#0e7f8e"/></svg>
-    <span>Driftline</span>
+    <span>Waddle</span>
   </div>
   <button class="round" id="menubtn" aria-label="Settings and about"><svg class="i" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>
 </header>
@@ -303,7 +303,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
     <p>New-snow totals and snow quality are estimates computed in this app. Lift status, open terrain, official snow reports and webcams need each resort's own feed and are not connected. Resort coordinates and elevations are approximate.</p>
     <p>The snow shown on the map's terrain is a seasonal illustration based on latitude, elevation and the date. It is not snow data; the resort badges carry the forecast. The small trees are decorative.</p>
     <p>Map terrain is drawn from Mapzen Terrain Tiles, hosted by AWS Open Data. Borders, state lines, lakes and rivers are from Natural Earth.</p>
-    <p>Driftline 0.02</p>
+    <p>Waddle 0.02</p>
   </div>
 </div></dialog>
 
@@ -2265,7 +2265,7 @@ dialog::backdrop{background:rgba(10,12,40,.5)}
         if (!v) { res.innerHTML = ''; return; }
         const hits = SA.RESORTS.filter(r => norm(r.name).includes(v) || norm(r.country).includes(v)).slice(0, 8);
         res.innerHTML = hits.length ? hits.map(r => { const f = SA.info(r); return this.row(r, f ? '+' + U.snow(f.upcoming) : '', f ? 'next ' + WINH[st.mapWin || 72] : ''); }).join('')
-          : `<div class="empty">No resort matches. Driftline covers ${SA.RESORTS.length} major resorts.</div>`;
+          : `<div class="empty">No resort matches. Waddle covers ${SA.RESORTS.length} major resorts.</div>`;
       });
       q.addEventListener('keydown', e => { if (e.key === 'Enter') { const b = res.querySelector('button'); if (b) b.click(); } });
       // map filters
