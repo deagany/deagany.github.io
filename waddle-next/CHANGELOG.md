@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.05 — 2026-12-22 (not deployed)
+
+UI/UX overhaul. Details and test results: `docs/v0.05-report.md`.
+
+- **Design system:** one set of tokens for light and dark, one icon style, one mountain icon used in navigation, lists and on the map.
+- **Map:** simplified terrain with contour lines; count circles, mountain icons and value pills by zoom, never overlapping; six layers; opens on your favorites, home or nearest ski region; region switcher; resort list as an alternative to the map.
+- **Discover:** new tab replacing the Where to ride button. World, Near me or Favorites, by continent, country, state or ski region, with six rankings and a plain statement of how many resorts were ranked.
+- **Forecast:** new order, scene redrawn with the Alpine Asset Pack, condition cards with sources, ride score broken into parts. Tap the scene for the backflip.
+- **Tree:** rebuilt to the concept sheets: about three riders tall, narrower tiers, visible trunk, snow bands with a green fringe, tip in view in deep snow.
+- **Compare:** sticky names, best value marked, differences only, suggested and nearby resorts.
+- **Favorites:** cards, sorting, overview map, and only the sections that have something in them.
+- **Speed and data:** the page is a third of its former size; start-up asks for your own resorts instead of 144; older forecasts show while new ones load and when offline.
+- **Fixed:** links straight to another tab, Forecast screen wider than the phone, repeated layout of off-screen scenes.
+- **Source:** the app is now built from `src/` with `node build.mjs`.
+
+
 ## 0.04.1 — 2026-12-21 (preview)
 
 Resort comparison, worldwide coverage and data optimization. Published at /waddle-next; /waddle stays on 0.02.
@@ -46,8 +62,12 @@ Resort comparison, worldwide coverage and data optimization. Published at /waddl
 - US advisories now recognise resorts by country code (the directory says "United States").
 - Original resorts take elevations from mapped runs unless the mapped range is far smaller than the hand-checked one.
 
+### Server (22 Dec 2026)
+- Live on Supabase project `waddle` (free plan, us-west-1): migrations 0001, 0002+0003 (combined), 0004 applied; 6,870 ski areas, 33,479 lifts and 98,736 runs loaded in the database (96 MB) with `waddle_import_url()` from the `waddle-db-load` branch; Edge Functions `forecast` (with `/watch`, `/summary`, `/health`) and `admin` deployed. The /waddle-next preview now gets forecasts through the server.
+- Checked against the real Open-Meteo: first request a miss, repeat a cache hit in 289 ms round trip from the database; provider cell recorded per resort; admin answers 403 without a token; no Supabase security warnings.
+
 ### Not done
-- Server not deployed: needs your Supabase project (connect Supabase and approve).
+- Admin dashboard password (ADMIN_TOKEN secret) not set yet.
 - No accounts yet, so comparisons are saved on the device only.
 - No live lift, terrain, trail, parking, snow-report or webcam feeds; no driving distance or time (no routing service).
 - Precipitation probability is not requested from the provider, so it shows "Not in forecast".
